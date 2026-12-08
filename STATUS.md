@@ -21,6 +21,15 @@ branch `claude/confident-cori-aj01yu`.
 2. Run DB schema on Supabase, deploy to Vercel, set up pg_cron + GitHub Actions backup.
 3. Payout script, seed script, README, demo script.
 
+## Wallets (public addresses only)
+- Player (testing): `BNm5vuLQPitbSoLi7znUREFAMCwvepkhsp4UWmQgKqYW`
+- Treasury (prizes): `6Jgn81kn4cXLN8XbuKnVMia9Bc1Rv8LKMuTM97GBJTBA`
+
+## Live
+- Site: https://prestocks-fantasy-league.vercel.app (Vercel project `prestocks-fantasy-league`, deployed from this repo with the Vercel CLI)
+- Supabase project `ftsvmmuwbetspyghdthm`; hourly pg_cron job `pfl-hourly-snapshot` (id 2) at :02 UTC.
+- GitHub Actions backup `.github/workflows/snapshot.yml`: NOT active yet — needs repo secret `CRON_SECRET` (user adds in GitHub settings) and only runs from the default branch (main).
+
 ## Mocked / flags
 - `USE_MOCK_DB=1` in `.env.local` → in-memory database (until Supabase keys arrive).
 - No CoinGecko key yet → public CoinGecko API (rate-limited); liquidity falls back to GeckoTerminal public API.
