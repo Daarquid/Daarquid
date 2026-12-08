@@ -1,0 +1,46 @@
+import { db } from "@/lib/db";
+import { PageTitle } from "@/components/ui";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Winners" };
+
+const short = (w: string) => `${w.slice(0, 4)}…${w.slice(-4)}`;
+
+export default async function Winners() {
+  const winners = await db().listWinners().catch(() => []);
+  const rounds = [...new Set(winners.map((w) => w.round_id))];
+  return (
+    <div className="fade-in">
+      <PageTitle title="Winners" sub="Weekly prizes are paid in PreStocks tokens from the sponsor treasury, straight to winners' wallets." />
+      <div className="border border-ink p-4 text-[14px] leading-relaxed">
+        <b>Prizes each gameweek:</b> 1st $50 · 2nd $25 · 3rd $10 of OpenAI PreStocks. No purchase needed to play or win.
+      </div>
+      {rounds.length === 0 && <p className="mt-6 text-[14px] text-muted">The first gameweek is still running. Winners appear here with on-chain payout links.</p>}
+      {rounds.map((r) => (
+        <section key={r} className="mt-6">
+          <h2 className="font-serif text-[26px] border-b border-ink pb-1">{r.replace("gw-", "Gameweek from ").replace("sprint-", "Sprint ")}</h2>
+          <ul>
+            {winners
+              .filter((w) => w.round_id === r)
+              .map((w) => (
+                <li key={w.rank} className="flex items-baseline gap-4 py-3 border-b border-rule">
+                  <span className="font-serif text-[24px] w-8">{w.rank}</span>
+                  <span className="flex-1 text-[15px]">{short(w.wallet)}</span>
+                  <span className="num text-[14px]">
+                    ${Number(w.prize_usd)} {w.token_symbol}
+                  </span>
+                  {w.tx_signature ? (
+                    <a className="text-[13px] underline" href={`https://solscan.io/tx/${w.tx_signature}`} target="_blank" rel="noreferrer">
+                      Paid ↗
+                    </a>
+                  ) : (
+                    <span className="text-[13px] text-muted">Pending</span>
+                  )}
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}

@@ -1,0 +1,154 @@
+"use client";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import { useAuth } from "@/components/AuthProvider";
+import { SignInButton } from "@/components/SignInButton";
+import { Countdown, Note, PageTitle, PricesByCG, Tabs, pct, pts, usd, useJson } from "@/components/ui";
+import { TOKENS } from "@/config/tokens";
+
+type Call = "bull" | "bear";
+type PickScore = { coingeckoId: string; call: Call; movePct: number; multiplier: number; points: number; capped: boolean; excluded: boolean };
+type Squad = { picks: { coingeckoId: string; call: Call }[]; captain: string; chip: string | null; points: number; transfer_hit: number; breakdown: PickScore[] | null };
+type Resp = {
+  open: { round: { id: string; startsAt: string; endsAt: string }; squad: Squad | null };
+  live: { round: { id: string; startsAt: string; endsAt: string; startPrices: Record<string, number> | null; excluded: string[] }; squad: Squad | null; prices: Record<string, number> };
+};
+
+const nameOf = (id: string) => TOKENS.find((t) => t.coingeckoId === id)?.name ?? id;
+const CHIP_NAME: Record<string, string> = { triple_captain: "Triple Captain", weekend_warrior: "Weekend Warrior", free_hit: "Free Hit" };
+
+export function SquadScreen() {
+  const sp = useSearchParams();
+  const router = useRouter();
+  const league = sp.get("league") === "sprint" ? "sprint" : "global";
+  const { wallet, ready } = useAuth();
+  const q = useJson<Resp>(wallet ? `/api/squad?league=${league}` : null, [wallet]);
+
+  // refresh every 5 minutes while open (points update hourly; live view uses latest CoinGecko price)
+  useEffect(() => {
+    const i = setInterval(() => q.reload(), 5 * 60_000);
+    return () => clearInterval(i);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const live = q.data?.live;
+  const open = q.data?.open;
+  return (
+    <div className="fade-in">
+      <PageTitle title="My squad" sub="Points update every hour from CoinGecko prices." />
+      <Tabs
+        value={league}
+        onChange={(v) => router.replace(`/squad?league=${v}`)}
+        options={[
+          { value: "global", label: "Global · weekly" },
+          { value: "sprint", label: "Daily Sprint" },
+        ]}
+      />
+      {ready && !wallet && (
+        <div className="mt-4 border border-ink p-4 flex flex-col gap-3">
+          <p className="text-[14px]">Sign in to see your squad.</p>
+          <SignInButton big />
+        </div>
+      )}
+      {q.error && <p className="mt-4 text-bear text-[14px]">{q.error}</p>}
+
+      {live && (
+        <section className="mt-6">
+          <div className="bg-ink text-white p-5">
+            <p className="text-[13px] text-[#bdbdbd]">{league === "global" ? "This gameweek" : "Today's Sprint"} ends in</p>
+            <p className="font-serif text-[44px] leading-none mt-1">
+              <Countdown to={live.round.endsAt} />
+            </p>
+            {live.squad && (
+              <p className="mt-3 text-[15px]">
+                Live score <b className="num text-[22px] ml-1">{pts(live.squad.points)}</b> pts
+                {live.squad.chip && <span className="ml-2 text-[13px] text-[#bdbdbd]">· {CHIP_NAME[live.squad.chip]}</span>}
+              </p>
+            )}
+          </div>
+          {!live.squad ? (
+            <p className="mt-4 text-[14px] text-muted">
+              You have no squad in the round that&apos;s running now. Squads lock at the start of each round, so pick for the next one.
+            </p>
+          ) : !live.round.startPrices ? (
+            <p className="mt-4 text-[14px] text-muted">Locked. Start prices are being calculated; scores appear within the hour.</p>
+          ) : (
+            <ul className="mt-2">
+              {(live.squad.breakdown ?? []).map((p) => (
+                <li key={p.coingeckoId} className="py-4 border-b border-rule">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="font-serif text-[26px] leading-none">
+                      {nameOf(p.coingeckoId)} {p.coingeckoId === live.squad!.captain && <i className="text-[15px] text-bear">captain ×{p.multiplier}</i>}
+                    </span>
+                    <span className={`num text-[20px] font-semibold ${p.points >= 0 ? "text-bull" : "text-bear"}`}>{pts(p.points)}</span>
+                  </div>
+                  <div className="mt-1 flex justify-between text-[13px] text-muted">
+                    <span>
+                      {p.call === "bull" ? "Bull ↑" : "Bear ↓"} · moved {pct(p.movePct)}
+                      {p.capped && " · capped"}
+                      {p.excluded && " · left out (low liquidity)"}
+                    </span>
+                    <span className="num">
+                      {usd(live.round.startPrices?.[p.coingeckoId])} → {usd(live.prices[p.coingeckoId])}
+                    </span>
+                  </div>
+                </li>
+              ))}
+              {live.squad.transfer_hit > 0 && (
+                <li className="py-3 border-b border-rule flex justify-between text-[14px]">
+                  <span>Transfer hits</span>
+                  <span className="num text-bear">−{live.squad.transfer_hit}</span>
+                </li>
+              )}
+            </ul>
+          )}
+          <div className="mt-2 flex justify-end">
+            <PricesByCG />
+          </div>
+          {live.squad && (
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <Link href={`/leaderboard?league=${league}`} className="h-12 border border-ink inline-flex items-center justify-center text-[14px]">
+                See the table
+              </Link>
+              <Link href="/buy" className="h-12 bg-ink text-white inline-flex items-center justify-center text-[14px]">
+                Buy my squad
+              </Link>
+            </div>
+          )}
+        </section>
+      )}
+
+      {open && (
+        <section className="mt-8">
+          <div className="flex items-baseline justify-between border-b border-ink pb-1">
+            <h2 className="font-serif text-[26px]">Next round</h2>
+            <span className="text-[13px] text-muted">
+              locks in <Countdown to={open.round.startsAt} />
+            </span>
+          </div>
+          {open.squad ? (
+            <ul>
+              {open.squad.picks.map((p) => (
+                <li key={p.coingeckoId} className="flex justify-between py-3 border-b border-rule text-[15px]">
+                  <span>
+                    {nameOf(p.coingeckoId)} {p.coingeckoId === open.squad!.captain && <i className="font-serif text-bear">captain</i>}
+                  </span>
+                  <span className={p.call === "bull" ? "text-bull" : "text-bear"}>{p.call === "bull" ? "Bull ↑" : "Bear ↓"}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 text-[14px] text-muted">No squad yet for the next round.</p>
+          )}
+          <Link href={`/pick?league=${league}`} className="mt-4 h-12 border border-ink flex items-center justify-center text-[14px]">
+            {open.squad ? "Edit next round's squad" : "Pick a squad"}
+          </Link>
+        </section>
+      )}
+      <div className="mt-8">
+        <Note>Live points compare the latest CoinGecko price with the round&apos;s start price (a 6-hour average). The final score uses a 6-hour average before the end.</Note>
+      </div>
+    </div>
+  );
+}
