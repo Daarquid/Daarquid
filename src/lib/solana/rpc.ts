@@ -48,7 +48,7 @@ type TokenAccounts = {
 };
 
 const TOKEN_2022 = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
-const TOKEN_LEGACY = "TokenkegQfeZyiNwAJbNbGkPTKZAwdSo5uBsVrcPNwh";
+const TOKEN_LEGACY = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
 
 /** PreStocks balances for a wallet, with raw amounts scaled by the live multiplier. */
 export async function prestockBalances(owner: string) {

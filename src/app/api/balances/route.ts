@@ -16,7 +16,7 @@ export async function GET(req: Request) {
   }
   try {
     const [bals, prices] = await Promise.all([prestockBalances(wallet), simplePrice(TOKENS.map((t) => t.coingeckoId))]);
-    const holdings = TOKENS.filter((t) => bals[t.mint]).map((t) => {
+    const holdings = TOKENS.filter((t) => bals[t.mint] && bals[t.mint].ui > 0).map((t) => {
       const b = bals[t.mint];
       const p = prices[t.coingeckoId] ?? {};
       return {
