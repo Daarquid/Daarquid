@@ -12,7 +12,7 @@ type Call = "bull" | "bear";
 type Squad = { picks: { coingeckoId: string; call: Call }[]; captain: string };
 type SquadResp = { open: { squad: Squad | null }; live: { squad: Squad | null } };
 type Holding = { id: string; name: string; amount: number; multiplier: number; usd: number | null; ngn: number | null };
-type Bal = { holdings: Holding[]; total: { usd: number; ngn: number } };
+type Bal = { holdings: Holding[]; total: { usd: number; ngn: number }; funds?: { usdc: number; sol: number } };
 type Step = { id: string; name: string; state: "waiting" | "quoting" | "signing" | "sending" | "done" | "failed"; sig?: string; note?: string };
 
 const MIN = 2;
@@ -24,6 +24,9 @@ export function BuyScreen() {
   const { wallet: session, signIn } = useAuth();
   const { connected, publicKey, signTransaction } = useWallet();
   const sq = useJson<SquadResp>(session ? "/api/squad?league=global" : null, [session]);
+  const [fundsTick, setFundsTick] = useState(0);
+  const fundsRes = useJson<Bal>(session ? `/api/balances?wallet=${session}` : null, [session, fundsTick]);
+  const funds = fundsRes.data?.funds;
   const squad = sq.data?.live.squad ?? sq.data?.open.squad ?? null;
   const bulls = useMemo(
     () => (squad?.picks ?? []).filter((p) => p.call === "bull").map((p) => TOKENS.find((t) => t.coingeckoId === p.coingeckoId)!).filter(Boolean),
@@ -39,6 +42,9 @@ export function BuyScreen() {
   const amt = Number(amount);
   const valid = Number.isFinite(amt) && amt >= MIN && amt <= MAX;
   const each = bulls.length ? Math.floor((amt / bulls.length) * 1e6) / 1e6 : 0;
+  const MIN_SOL = 0.02;
+  const noUsdc = !!funds && funds.usdc < amt;
+  const noSol = !!funds && funds.sol < MIN_SOL;
   const wrongWallet = connected && publicKey && session && publicKey.toBase58() !== session;
 
   const upd = (id: string, s: Partial<Step>) => setSteps((all) => all.map((x) => (x.id === id ? { ...x, ...s } : x)));
@@ -75,6 +81,7 @@ export function BuyScreen() {
     setTimeout(async () => {
       const b = await fetch(`/api/balances?wallet=${publicKey.toBase58()}`).then((r) => r.json());
       if (!b.error) setBal(b);
+      setFundsTick((n) => n + 1);
     }, 2500);
   }
 
@@ -128,13 +135,24 @@ export function BuyScreen() {
             </label>
           </div>
 
+          {funds && (
+            <p className="mt-4 text-[14px] num">
+              In your wallet: <b>{funds.usdc.toFixed(2)} USDC</b> · <b>{funds.sol.toFixed(3)} SOL</b>
+            </p>
+          )}
+          {noUsdc && valid && (
+            <p className="mt-1 text-[13px] text-bear">
+              Not enough USDC. Add at least {usd(amt - funds!.usdc)} USDC (on Solana) to this wallet, then come back.
+            </p>
+          )}
+          {noSol && <p className="mt-1 text-[13px] text-bear">Add about {MIN_SOL} SOL to this wallet to pay network fees.</p>}
           {wrongWallet && <p className="mt-3 text-[13px] text-bear">Your wallet switched accounts. Sign in again with this wallet.</p>}
           {!connected ? (
             <button onClick={signIn} className="mt-4 h-12 w-full bg-ink text-white">Connect wallet</button>
           ) : (
             <button
               onClick={buy}
-              disabled={!valid || !adult || !notUS || running || !!wrongWallet}
+              disabled={!valid || !adult || !notUS || running || !!wrongWallet || noUsdc || noSol}
               className="mt-4 h-12 w-full bg-ink text-white disabled:opacity-35"
             >
               {running ? "Buying…" : `Buy for ${valid ? usd(amt) : "—"} USDC`}

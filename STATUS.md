@@ -41,3 +41,9 @@ branch `claude/confident-cori-aj01yu`.
 ## Needs you
 - CoinGecko Demo key (asked).
 - Claim the CoinGecko hackathon Analyst key at https://tally.so/r/4arjxO by **Dec 12** (needs your Superteam Earn profile link).
+
+
+## 2026-12-08 · $2 buy test, attempt 1
+- All 3 swaps returned "Insufficient funds": wallet 9oM6…VQgD had 0 USDC (0.082 SOL). No money moved; the app behaved correctly.
+- Added a pre-check: Buy screen shows wallet USDC/SOL (from /api/balances `funds`) and disables Buy when USDC < amount or SOL < 0.02. Deployed.
+- Next: the user adds ~$3 USDC to 9oM6…VQgD and retries.

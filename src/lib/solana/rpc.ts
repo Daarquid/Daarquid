@@ -67,3 +67,15 @@ export async function prestockBalances(owner: string) {
   }
   return out;
 }
+
+const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+
+/** Spendable USDC and SOL for a wallet (to check before buying). */
+export async function walletFunds(owner: string) {
+  const [sol, usdc] = await Promise.all([
+    rpc<{ value: number }>("getBalance", [owner]),
+    rpc<TokenAccounts>("getTokenAccountsByOwner", [owner, { mint: USDC }, { encoding: "jsonParsed" }]),
+  ]);
+  const usdcRaw = usdc.value.reduce((a, x) => a + Number(x.account.data.parsed.info.tokenAmount.amount), 0);
+  return { sol: sol.value / 1e9, usdc: usdcRaw / 1e6 };
+}
