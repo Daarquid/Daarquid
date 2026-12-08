@@ -10,3 +10,10 @@
   - Referral fee: Jupiter Referral Program, project `DkiqsTrw1u1bYFumumC7sCG2S8K25qc2vemJFHyW2wJc` (Ultra project). Fee range 50–255 bps; Jupiter keeps 20% of it. Fee mint is chosen by Jupiter's priority list (SOL > stables > …) so for USDC→PreStock swaps it is collected in **USDC** — we only need a USDC referral token account. Supports SPL and Token-2022. If the token account is missing, swaps still work without the fee.
   - We use `referralFee=50` (0.5%, the minimum) by default — env `JUPITER_REFERRAL_FEE_BPS`.
 - **Cache Components off.** create-next-app 16.5 enables `cacheComponents`; turned it off (`next.config.ts`) to use the classic, well-understood caching model (route segment `dynamic`/`revalidate`). Less risk for a hackathon.
+- **Referral account:** `DohGewvVv7B2RaW4HK5QZvCGDGPPVCKRjLE7eSGgK5yd` (partner = treasury wallet, project = Jupiter Ultra `Dkiq…`). Verified: /order with `referralFee=50` returns `feeBps: 50`, `feeMint: USDC`. Fee accounts exist for USDC and SOL. A first account `658T…` was accidentally created under the "Limit Order" project and is unused (can be closed later to reclaim rent).
+- **Demo managers** are stored with ids `demo-xxxxx` (not real wallets): clearly labelled "Demo" on the leaderboard, skipped by the payout script.
+- **Free Hit** = no transfer hits that week (we don't auto-revert the squad the week after; simpler and still fair).
+- **Sprint** has no chips and no transfers (fresh pick every day).
+- **Per-pick cap ±300** is applied to the pick's final contribution (after captain / Weekend Warrior multipliers) — the stricter reading, better for anti-manipulation.
+- **Liquidity rule** uses the token's single deepest pool (USD reserve). Unknown liquidity (API failure) does not exclude a token. Exclusions are fixed when the round is created and refreshed at lock.
+- **Credits** = 30 + round(10 × picks ÷ most-picked) from the previous round of the same league; 33 for everyone when there is no history. Fixed at round creation so budgets never change under a saved squad.
