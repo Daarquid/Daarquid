@@ -25,7 +25,7 @@ export default async function Share({ searchParams }: { searchParams: SP }) {
       <h1 className="font-serif text-[96px] leading-none">#{sp.rank}</h1>
       <p className="text-[16px]">of {sp.total} managers · {sp.points} pts</p>
       <p className="mt-6 text-[16px]">{APP_TAGLINE}.</p>
-      <Link href="/pick" className="mt-6 inline-flex h-12 px-6 bg-ink text-white items-center">Pick your squad — free</Link>
+      <Link href="/pick" className="mt-6 inline-flex h-12 px-6 bg-ink text-paper items-center">Pick your squad — free</Link>
     </div>
   );
 }

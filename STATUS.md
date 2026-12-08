@@ -54,3 +54,8 @@ branch `claude/confident-cori-aj01yu`.
 - Referral fee arrived: 0.009999 USDC in fee account 6NQbBJ8q… (3 × 3,333 = 0.5% each).
 - Balances are split-adjusted correctly: Oura raw 11,537,130 → 0.02307 shown (×2 multiplier). Total ≈ $1.97 / ₦2,666.
 - Part 4 done. Next: CoinGecko Analyst key (by Dec 12), overnight cron re-check, then Part 5 (README, seed, video script).
+
+## 2026-12-08 · Redesign shipped
+- C3 Gallery Warm look, light + dark mode (toggle in header), CoinGecko logos on every screen, Anthropic + SpaceX added (pool = 9).
+- Design board: https://claude.ai/artifact/BrerkvrjrLrXP69jmsPpzE (C1/C2/C3 row on top).
+- Network: coin-images.coingecko.com added to the environment allowlist.

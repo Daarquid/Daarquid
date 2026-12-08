@@ -3,10 +3,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { short } from "@/components/SignInButton";
-import { Countdown, PageTitle, Tabs, pts, useJson } from "@/components/ui";
+import { Countdown, LogoStack, PageTitle, Tabs, pts, useJson } from "@/components/ui";
 import { ShareCard } from "@/components/ShareCard";
 
-type Entry = { rank: number; wallet: string; points: number };
+type Entry = { rank: number; wallet: string; points: number; picks?: { coingeckoId: string }[] };
 type Resp = {
   league: "global" | "sprint";
   round: { id: string; startsAt: string; endsAt: string; status: string };
@@ -38,7 +38,7 @@ export function LeaderboardScreen() {
       />
       <div className="mt-2 flex gap-4 text-[14px]">
         {(["live", "previous"] as const).map((r) => (
-          <button key={r} onClick={() => go(league, r)} className={`py-2 ${which === r ? "border-b border-ink" : "text-muted"}`}>
+          <button key={r} onClick={() => go(league, r)} className={`py-2 ${which === r ? "border-b-2 border-ink font-medium" : "text-muted"}`}>
             {r === "live" ? "Running now" : "Last round"}
           </button>
         ))}
@@ -50,7 +50,7 @@ export function LeaderboardScreen() {
       </div>
 
       {q.data?.me && (
-        <div className="mt-3 bg-stone p-4 flex items-center justify-between gap-3">
+        <div className="mt-3 card bg-mint p-4 flex items-center justify-between gap-3">
           <div>
             <p className="text-[13px] text-muted">Your rank</p>
             <p className="font-serif text-[36px] leading-none">
@@ -60,25 +60,32 @@ export function LeaderboardScreen() {
           </div>
           <div className="text-right">
             <p className="num text-[22px] font-semibold">{pts(q.data.me.points)}</p>
-            <button onClick={() => setShare(true)} className="mt-1 h-10 px-4 bg-ink text-white text-[14px]">
+            <button onClick={() => setShare(true)} className="mt-1 h-10 px-4 pill bg-ink text-paper text-[14px] font-medium">
               Share my rank
             </button>
           </div>
         </div>
       )}
 
-      <ol className="mt-3">
+      <ol className="mt-3 card overflow-hidden">
         {q.data?.entries.map((e) => (
           <li
             key={e.wallet}
-            className={`flex items-baseline gap-4 py-3 border-b border-rule ${e.wallet === wallet ? "bg-stone px-3" : ""}`}
+            className={`flex items-center gap-3 px-4 py-3 border-b border-rule last:border-b-0 ${e.wallet === wallet ? "bg-mint" : ""}`}
           >
-            <span className="font-serif text-[24px] w-8">{e.rank}</span>
-            <span className="flex-1 text-[15px]">{e.wallet === wallet ? "You" : short(e.wallet)}</span>
+            <span
+              className={`size-8 shrink-0 pill inline-flex items-center justify-center text-[14px] font-semibold num ${
+                e.rank === 1 ? "bg-peach" : e.rank === 2 ? "bg-sky" : e.rank === 3 ? "bg-lilac" : "border border-rule"
+              }`}
+            >
+              {e.rank}
+            </span>
+            <span className="flex-1 min-w-0 text-[15px] truncate">{e.wallet === wallet ? "You" : short(e.wallet)}</span>
+            {e.picks && <LogoStack ids={e.picks.map((x) => x.coingeckoId)} />}
             <span className="num font-semibold">{pts(e.points)}</span>
           </li>
         ))}
-        {q.data && q.data.entries.length === 0 && <p className="py-6 text-[14px] text-muted">No squads in this round yet.</p>}
+        {q.data && q.data.entries.length === 0 && <li className="px-4 py-6 text-[14px] text-muted">No squads in this round yet.</li>}
       </ol>
       <p className="mt-3 text-[12px] text-muted">
         Scores from CoinGecko prices, updated hourly. Prices by CoinGecko.

@@ -17,3 +17,9 @@
 - **Per-pick cap ±300** is applied to the pick's final contribution (after captain / Weekend Warrior multipliers) — the stricter reading, better for anti-manipulation.
 - **Liquidity rule** uses the token's single deepest pool (USD reserve). Unknown liquidity (API failure) does not exclude a token. Exclusions are fixed when the round is created and refreshed at lock.
 - **Credits** = 30 + round(10 × picks ÷ most-picked) from the previous round of the same league; 33 for everyone when there is no history. Fixed at round creation so budgets never change under a saved squad.
+
+## 2026-12-08 · Look: C3 "Gallery Warm" + light/dark; pool grows to 9
+- User picked C3 (cream paper, pastel cards with ink outlines, pill buttons). Theme lives in CSS variables in globals.css; dark mode follows the phone's setting, and a header toggle saves an override in localStorage (`pfl-theme`), applied before first paint by an inline script.
+- Company logos are CoinGecko's token images (coin-images.coingecko.com), stored as `logo` in src/config/tokens.ts and rendered with a plain <img>.
+- Added Anthropic (Pren1FvF…) and SpaceX (PreANxuX…) PreStocks: both on CoinGecko, Token-2022 with scaledUiAmount, liquidity ~$210K each, Jupiter routes OK. Rounds created before they joined have no credit price for them → DEFAULT_CREDITS (33).
+- Table rows show each manager's three picks as logos (only for rounds that have already locked).

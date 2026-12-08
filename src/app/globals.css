@@ -1,28 +1,93 @@
 @import "tailwindcss";
 
-/* Direction C · Private Gallery — quiet, editorial, auction-catalogue */
+/* Direction C3 · Gallery Warm — cream paper, soft pastels, ink outlines. Light + dark. */
 @theme inline {
-  --color-paper: #ffffff;
-  --color-stone: #f2f2f0;
-  --color-rule: #e2e2de;
-  --color-ink: #111111;
-  --color-muted: #6b6b6b;
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-stone: var(--stone);
+  --color-rule: var(--rule);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-inv-muted: var(--inv-muted);
   --color-bull: #1f6feb;
   --color-bear: #e0480f;
+  --color-bull-ink: var(--bull-ink);
+  --color-bear-ink: var(--bear-ink);
+  --color-peach: var(--peach);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-lilac: var(--lilac);
   --font-sans: var(--font-inter-tight), system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), Georgia, serif;
 }
 
+:root {
+  color-scheme: light;
+  --paper: #fbf6ee;
+  --card: #ffffff;
+  --stone: #efe7da;
+  --rule: #e2d9c8;
+  --ink: #1e1b16;
+  --muted: #6b6356;
+  --inv-muted: #cfc6b6;
+  --bull-ink: #1a56c4;
+  --bear-ink: #b23a0b;
+  --peach: #ffd8c2;
+  --sky: #cfe3ff;
+  --mint: #d5f0dc;
+  --lilac: #e6dbff;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #14120e;
+  --card: #1e1b16;
+  --stone: #29241d;
+  --rule: #3a342b;
+  --ink: #f3ecdf;
+  --muted: #a89f8f;
+  --inv-muted: #5e564a;
+  --bull-ink: #7aaeff;
+  --bear-ink: #ff8f63;
+  --peach: #46291c;
+  --sky: #1b2f4d;
+  --mint: #1a3826;
+  --lilac: #31274a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #14120e;
+    --card: #1e1b16;
+    --stone: #29241d;
+    --rule: #3a342b;
+    --ink: #f3ecdf;
+    --muted: #a89f8f;
+    --inv-muted: #5e564a;
+    --bull-ink: #7aaeff;
+    --bear-ink: #ff8f63;
+    --peach: #46291c;
+    --sky: #1b2f4d;
+    --mint: #1a3826;
+    --lilac: #31274a;
+  }
+}
+
 html { -webkit-text-size-adjust: 100%; }
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  transition: background-color .2s ease, color .2s ease;
 }
 .num { font-variant-numeric: tabular-nums; }
 button, a { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--color-bull); outline-offset: 2px; }
+/* the C3 card: pastel or white fill, ink outline, soft corners */
+@layer components {
+  .card { border: 1.5px solid var(--ink); border-radius: 18px; background-color: var(--card); }
+  .pill { border-radius: 9999px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .fade-in { animation: fade .35s ease-out both; }
   @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }

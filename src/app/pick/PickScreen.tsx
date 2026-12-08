@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { SignInButton } from "@/components/SignInButton";
-import { Countdown, Note, PageTitle, PricesByCG, Sparkline, Tabs, pct, usd, useJson } from "@/components/ui";
+import { Countdown, Logo, Note, PageTitle, PricesByCG, Sparkline, Tabs, pct, tintOf, usd, useJson } from "@/components/ui";
 
 type Call = "bull" | "bear";
 type Chip = "triple_captain" | "weekend_warrior" | "free_hit";
@@ -123,35 +123,37 @@ export function PickScreen() {
         ]}
       />
       {!wallet && (
-        <div className="mt-4 flex flex-col gap-3 border border-ink p-4">
+        <div className="mt-4 flex flex-col gap-3 card p-4">
           <p className="text-[14px]">Sign in with your wallet to save a squad. It&apos;s free and moves no funds.</p>
           <SignInButton big />
         </div>
       )}
-      {pool.error && <p className="mt-4 text-bear text-[14px]">{pool.error}</p>}
+      {pool.error && <p className="mt-4 text-bear-ink text-[14px]">{pool.error}</p>}
 
-      <div className="mt-4 flex items-baseline justify-between">
+      <div className="mt-4 flex items-baseline justify-between gap-3">
         <p className="text-[13px] text-muted">Tap Bull or Bear to add a company. Tap again to remove.</p>
-        <PricesByCG />
+        <PricesByCG className="shrink-0" />
       </div>
 
-      <ul className="mt-2">
-        {tokens.map((t, i) => {
+      <ul className="mt-3 grid gap-3">
+        {tokens.map((t) => {
           const sel = picks[t.id];
           const isCap = captain === t.id;
           return (
-            <li key={t.id} className={`border-b border-ink py-4 ${t.excluded ? "opacity-45" : ""}`}>
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="font-serif text-[30px] leading-none">
-                  {t.name} {isCap && <i className="text-[17px] text-bear">captain</i>}
+            <li key={t.id} className={`card ${tintOf(t.id)} p-4 transition-shadow ${sel ? "shadow-[4px_4px_0_0_var(--ink)]" : ""} ${t.excluded ? "opacity-50" : ""}`}>
+              <div className="flex items-center justify-between gap-3">
+                <span className="flex items-center gap-3 min-w-0">
+                  <Logo id={t.id} size={40} />
+                  <span className="font-serif text-[28px] leading-none truncate">{t.name}</span>
                 </span>
-                <span className="text-[13px] text-muted whitespace-nowrap">
-                  Lot {String(i + 1).padStart(2, "0")} · <b className="text-ink font-semibold">{t.credits} cr</b>
+                <span className="flex items-center gap-1.5 shrink-0">
+                  {isCap && <span className="pill bg-ink text-paper text-[12px] px-2.5 py-1">Captain ×2</span>}
+                  <span className="pill border-[1.5px] border-ink text-[12px] px-2.5 py-0.5 num font-semibold">{t.credits} cr</span>
                 </span>
               </div>
-              <div className="mt-2 flex items-baseline justify-between">
+              <div className="mt-3 flex items-baseline justify-between">
                 <span className="num text-[20px] font-semibold">{usd(t.price)}</span>
-                <span className={`num text-[14px] font-semibold ${t.change24h == null ? "text-muted" : t.change24h >= 0 ? "text-bull" : "text-bear"}`}>
+                <span className={`num text-[14px] font-semibold ${t.change24h == null ? "text-muted" : t.change24h >= 0 ? "text-bull-ink" : "text-bear-ink"}`}>
                   {pct(t.change24h)} · 24h
                 </span>
               </div>
@@ -164,25 +166,23 @@ export function PickScreen() {
                 <p className="mt-2 text-[13px]">Left out this round: its trading pool is under $20K, so its price is too easy to push around.</p>
               ) : (
                 <div className="mt-3 flex gap-2">
-                  <div className="grid grid-cols-2 border border-ink flex-1">
-                    {(["bull", "bear"] as Call[]).map((c) => (
-                      <button
-                        key={c}
-                        onClick={() => toggle(t.id, c)}
-                        aria-pressed={sel === c}
-                        className={`h-11 text-[15px] ${sel === c ? (c === "bull" ? "bg-bull text-white" : "bg-bear text-white") : "bg-white"}`}
-                      >
-                        {c === "bull" ? "Bull ↑" : "Bear ↓"}
-                      </button>
-                    ))}
-                  </div>
+                  {(["bull", "bear"] as Call[]).map((c) => (
+                    <button
+                      key={c}
+                      onClick={() => toggle(t.id, c)}
+                      aria-pressed={sel === c}
+                      className={`h-11 flex-1 pill border-[1.5px] border-ink text-[15px] font-medium transition-colors ${sel === c ? (c === "bull" ? "bg-bull text-white" : "bg-bear text-white") : "bg-card"}`}
+                    >
+                      {c === "bull" ? "Bull ↑" : "Bear ↓"}
+                    </button>
+                  ))}
                   {sel && (
                     <button
                       onClick={() => setCaptain(isCap ? null : t.id)}
                       aria-pressed={isCap}
-                      className={`h-11 px-3 border border-ink text-[14px] ${isCap ? "bg-ink text-white" : ""}`}
+                      className={`h-11 px-4 pill border-[1.5px] border-ink text-[14px] ${isCap ? "bg-ink text-paper" : "bg-card"}`}
                     >
-                      {isCap ? "Captain ✓" : "Make captain"}
+                      {isCap ? "Captain ✓" : "Captain"}
                     </button>
                   )}
                 </div>
@@ -194,7 +194,7 @@ export function PickScreen() {
 
       {league === "global" && (
         <section className="mt-6">
-          <h2 className="font-serif text-[26px] border-b border-ink pb-1">Chips</h2>
+          <h2 className="font-serif text-[26px]">Chips</h2>
           <p className="text-[13px] text-muted mt-1">Each chip once a season. One chip per gameweek.</p>
           <div className="mt-2 grid gap-2">
             {CHIPS.map((c) => {
@@ -205,10 +205,10 @@ export function PickScreen() {
                   disabled={used}
                   onClick={() => setChip(chip === c.id ? null : c.id)}
                   aria-pressed={chip === c.id}
-                  className={`text-left p-3 border ${chip === c.id ? "border-ink bg-ink text-white" : "border-rule"} disabled:opacity-40`}
+                  className={`text-left p-3 rounded-2xl border-[1.5px] border-ink ${chip === c.id ? "bg-ink text-paper" : "bg-card"} disabled:opacity-40`}
                 >
                   <span className="font-medium">{c.name}</span>
-                  <span className={`block text-[13px] ${chip === c.id ? "text-[#ddd]" : "text-muted"}`}>
+                  <span className={`block text-[13px] ${chip === c.id ? "text-inv-muted" : "text-muted"}`}>
                     {used ? "Already used" : c.desc}
                   </span>
                 </button>
@@ -226,33 +226,33 @@ export function PickScreen() {
         </Note>
       </div>
 
-      <div className="fixed bottom-0 inset-x-0 bg-white border-t border-ink z-10">
+      <div className="fixed bottom-0 inset-x-0 bg-paper/95 backdrop-blur border-t-[1.5px] border-ink z-10">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 py-3">
           <div className="flex justify-between text-[13px]">
             <span>
               {ids.length}/3 picks{captain ? "" : " · no captain"}
               {transfers > 0 && ` · ${transfers} transfer${transfers > 1 ? "s" : ""}${hit ? ` (−${hit})` : ""}`}
             </span>
-            <span className={`num ${spent > BUDGET ? "text-bear font-semibold" : ""}`}>{spent} of {BUDGET} credits</span>
+            <span className={`num ${spent > BUDGET ? "text-bear-ink font-semibold" : ""}`}>{spent} of {BUDGET} credits</span>
           </div>
-          <div className="h-[2px] bg-rule mt-2">
-            <div className={`h-[2px] ${spent > BUDGET ? "bg-bear" : "bg-ink"}`} style={{ width: `${Math.min(100, spent)}%` }} />
+          <div className="h-2.5 pill bg-stone border border-ink mt-2 overflow-hidden">
+            <div className={`h-full transition-[width] ${spent > BUDGET ? "bg-bear" : "bg-ink"}`} style={{ width: `${Math.min(100, spent)}%` }} />
           </div>
           <div className="mt-3 flex gap-2 items-center">
             <button
               onClick={save}
               disabled={!wallet || !ready || saving}
-              className="h-12 flex-1 bg-ink text-white text-[15px] disabled:opacity-35"
+              className="h-12 flex-1 pill bg-ink text-paper text-[15px] font-medium disabled:opacity-35"
             >
               {saving ? "Saving…" : mine.data?.open.squad ? "Update squad" : "Save squad"}
             </button>
             {mine.data?.open.squad && (
-              <Link href={`/squad?league=${league}`} className="h-12 px-4 border border-ink inline-flex items-center text-[14px]">
+              <Link href={`/squad?league=${league}`} className="h-12 px-4 pill border-[1.5px] border-ink inline-flex items-center text-[14px]">
                 My squad
               </Link>
             )}
           </div>
-          {msg && <p className={`mt-2 text-[13px] ${msg.ok ? "text-bull" : "text-bear"}`}>{msg.text}</p>}
+          {msg && <p className={`mt-2 text-[13px] ${msg.ok ? "text-bull-ink" : "text-bear-ink"}`}>{msg.text}</p>}
         </div>
       </div>
     </div>

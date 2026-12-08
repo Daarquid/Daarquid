@@ -12,18 +12,18 @@ export default async function Winners() {
   return (
     <div className="fade-in">
       <PageTitle title="Winners" sub="Weekly prizes are paid in PreStocks tokens from the sponsor treasury, straight to winners' wallets." />
-      <div className="border border-ink p-4 text-[14px] leading-relaxed">
+      <div className="card bg-peach p-4 text-[14px] leading-relaxed">
         <b>Prizes each gameweek:</b> 1st $50 · 2nd $25 · 3rd $10 of OpenAI PreStocks. No purchase needed to play or win.
       </div>
       {rounds.length === 0 && <p className="mt-6 text-[14px] text-muted">The first gameweek is still running. Winners appear here with on-chain payout links.</p>}
       {rounds.map((r) => (
         <section key={r} className="mt-6">
-          <h2 className="font-serif text-[26px] border-b border-ink pb-1">{r.replace("gw-", "Gameweek from ").replace("sprint-", "Sprint ")}</h2>
-          <ul>
+          <h2 className="font-serif text-[26px] pb-1">{r.replace("gw-", "Gameweek from ").replace("sprint-", "Sprint ")}</h2>
+          <ul className="card overflow-hidden">
             {winners
               .filter((w) => w.round_id === r)
               .map((w) => (
-                <li key={w.rank} className="flex items-baseline gap-4 py-3 border-b border-rule">
+                <li key={w.rank} className="flex items-baseline gap-4 px-4 py-3 border-b border-rule last:border-b-0">
                   <span className="font-serif text-[24px] w-8">{w.rank}</span>
                   <span className="flex-1 text-[15px]">{short(w.wallet)}</span>
                   <span className="num text-[14px]">

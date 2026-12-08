@@ -24,6 +24,7 @@ export const TWAP_WINDOW_MS = 6 * 60 * 60 * 1000;
 export const MIN_LIQUIDITY_USD = 20_000;
 export const SQUAD_SIZE = 3;
 export const BUDGET = 100;
+export const DEFAULT_CREDITS = 33;
 
 /** Average of hourly snapshots in [t - 6h, t]. null if there are none. */
 export function twap(snaps: Snapshot[], t: number, windowMs = TWAP_WINDOW_MS): number | null {
@@ -141,7 +142,7 @@ export function liquidityExclusions(liq: Record<string, number | null | undefine
 export function creditPrices(ids: string[], pickCounts: Record<string, number>): Record<string, number> {
   const max = Math.max(0, ...ids.map((id) => pickCounts[id] ?? 0));
   const out: Record<string, number> = {};
-  for (const id of ids) out[id] = max === 0 ? 33 : 30 + Math.round((10 * (pickCounts[id] ?? 0)) / max);
+  for (const id of ids) out[id] = max === 0 ? DEFAULT_CREDITS : 30 + Math.round((10 * (pickCounts[id] ?? 0)) / max);
   return out;
 }
 
@@ -160,7 +161,7 @@ export function validateSquad(
     if (p.call !== "bull" && p.call !== "bear") errs.push("Each pick needs a Bull or Bear call.");
   }
   if (!ids.includes(squad.captain)) errs.push("Choose a captain from your picks.");
-  const cost = ids.reduce((a, id) => a + (ctx.credits[id] ?? 0), 0);
+  const cost = ids.reduce((a, id) => a + (ctx.credits[id] ?? DEFAULT_CREDITS), 0);
   if (cost > (ctx.budget ?? BUDGET)) errs.push(`Squad costs ${cost} credits; the budget is ${ctx.budget ?? BUDGET}.`);
   return errs;
 }

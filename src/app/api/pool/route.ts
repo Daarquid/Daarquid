@@ -3,6 +3,7 @@ import { ACTIVE_TOKENS } from "@/config/tokens";
 import { marketChart, markets } from "@/lib/coingecko";
 import { db } from "@/lib/db";
 import { ensureRound } from "@/lib/game/service";
+import { DEFAULT_CREDITS } from "@/lib/game/scoring";
 import { openRound, type League } from "@/lib/game/time";
 
 export const dynamic = "force-dynamic";
@@ -33,12 +34,12 @@ export async function GET(req: Request) {
       name: t.name,
       symbol: t.symbol,
       mint: t.mint,
-      image: m?.image ?? null,
+      image: t.logo,
       price: m?.current_price ?? null,
       change24h: m?.price_change_percentage_24h ?? null,
       volume24h: m?.total_volume ?? null,
       spark: sparks[i],
-      credits: round.credits[t.coingeckoId] ?? 33,
+      credits: round.credits[t.coingeckoId] ?? DEFAULT_CREDITS,
       excluded: round.excluded.includes(t.coingeckoId),
       liquidity: liq[t.coingeckoId] ?? null,
     };

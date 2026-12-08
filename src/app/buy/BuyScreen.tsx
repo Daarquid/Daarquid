@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { SignInButton } from "@/components/SignInButton";
-import { Note, PageTitle, PricesByCG, ngn, usd, useJson } from "@/components/ui";
+import { Logo, Note, PageTitle, PricesByCG, ngn, tintOf, usd, useJson } from "@/components/ui";
 import { TOKENS } from "@/config/tokens";
 
 type Call = "bull" | "bear";
@@ -89,7 +89,7 @@ export function BuyScreen() {
     <div className="fade-in">
       <PageTitle title="Buy my squad" sub="One tap buys your Bull picks as real PreStocks tokens through Jupiter, split equally." />
       {!session ? (
-        <div className="border border-ink p-4 flex flex-col gap-3">
+        <div className="card p-4 flex flex-col gap-3">
           <p className="text-[14px]">Sign in first.</p>
           <SignInButton big />
         </div>
@@ -101,10 +101,13 @@ export function BuyScreen() {
         <p className="text-[14px]">Your squad has no Bull picks, so there&apos;s nothing to buy. Bear calls can&apos;t be bought.</p>
       ) : (
         <>
-          <ul className="border-t border-ink">
+          <ul className="grid gap-2">
             {bulls.map((t) => (
-              <li key={t.coingeckoId} className="flex justify-between py-3 border-b border-rule">
-                <span className="font-serif text-[24px] leading-none">{t.name}</span>
+              <li key={t.coingeckoId} className={`card ${tintOf(t.coingeckoId)} flex items-center justify-between px-4 py-3`}>
+                <span className="flex items-center gap-3 font-serif text-[24px] leading-none">
+                  <Logo id={t.coingeckoId} size={32} />
+                  {t.name}
+                </span>
                 <span className="num text-[15px]">{valid ? usd(each) : "—"} USDC</span>
               </li>
             ))}
@@ -117,20 +120,20 @@ export function BuyScreen() {
             inputMode="decimal"
             value={amount}
             onChange={(e) => setAmount(e.target.value.replace(/[^0-9.]/g, ""))}
-            className="mt-1 h-12 w-full border border-ink px-3 text-[16px] num"
+            className="mt-1 h-12 w-full rounded-2xl border-[1.5px] border-ink bg-card px-4 text-[16px] num"
           />
-          {!valid && <p className="mt-1 text-[13px] text-bear">Enter between ${MIN} and ${MAX}.</p>}
+          {!valid && <p className="mt-1 text-[13px] text-bear-ink">Enter between ${MIN} and ${MAX}.</p>}
           <p className="mt-2 text-[13px] text-muted">
             Includes a small app fee (0.5%) collected through Jupiter. You need a little SOL for network fees.
           </p>
 
-          <div className="mt-5 grid gap-3 border border-ink p-4">
+          <div className="mt-5 grid gap-3 card p-4">
             <label className="flex gap-3 items-start text-[14px]">
-              <input type="checkbox" className="mt-1 size-5 accent-black" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
+              <input type="checkbox" className="mt-1 size-5 accent-ink" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
               <span>I am 18 or older.</span>
             </label>
             <label className="flex gap-3 items-start text-[14px]">
-              <input type="checkbox" className="mt-1 size-5 accent-black" checked={notUS} onChange={(e) => setNotUS(e.target.checked)} />
+              <input type="checkbox" className="mt-1 size-5 accent-ink" checked={notUS} onChange={(e) => setNotUS(e.target.checked)} />
               <span>I am not a US person and buying these tokens is legal where I live. I understand this is not financial advice and I can lose money.</span>
             </label>
           </div>
@@ -141,19 +144,19 @@ export function BuyScreen() {
             </p>
           )}
           {noUsdc && valid && (
-            <p className="mt-1 text-[13px] text-bear">
+            <p className="mt-1 text-[13px] text-bear-ink">
               Not enough USDC. Add at least {usd(amt - funds!.usdc)} USDC (on Solana) to this wallet, then come back.
             </p>
           )}
-          {noSol && <p className="mt-1 text-[13px] text-bear">Add about {MIN_SOL} SOL to this wallet to pay network fees.</p>}
-          {wrongWallet && <p className="mt-3 text-[13px] text-bear">Your wallet switched accounts. Sign in again with this wallet.</p>}
+          {noSol && <p className="mt-1 text-[13px] text-bear-ink">Add about {MIN_SOL} SOL to this wallet to pay network fees.</p>}
+          {wrongWallet && <p className="mt-3 text-[13px] text-bear-ink">Your wallet switched accounts. Sign in again with this wallet.</p>}
           {!connected ? (
-            <button onClick={signIn} className="mt-4 h-12 w-full bg-ink text-white">Connect wallet</button>
+            <button onClick={signIn} className="mt-4 h-12 w-full pill bg-ink text-paper font-medium">Connect wallet</button>
           ) : (
             <button
               onClick={buy}
               disabled={!valid || !adult || !notUS || running || !!wrongWallet || noUsdc || noSol}
-              className="mt-4 h-12 w-full bg-ink text-white disabled:opacity-35"
+              className="mt-4 h-12 w-full pill bg-ink text-paper font-medium disabled:opacity-35"
             >
               {running ? "Buying…" : `Buy for ${valid ? usd(amt) : "—"} USDC`}
             </button>
@@ -162,9 +165,9 @@ export function BuyScreen() {
           {steps.length > 0 && (
             <ul className="mt-5">
               {steps.map((s) => (
-                <li key={s.id} className="py-3 border-b border-rule text-[14px] flex justify-between gap-3">
-                  <span>{s.name}</span>
-                  <span className={s.state === "failed" ? "text-bear" : s.state === "done" ? "text-bull" : "text-muted"}>
+                <li key={s.id} className="py-3 border-b border-rule text-[14px] flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2"><Logo id={s.id} size={24} />{s.name}</span>
+                  <span className={s.state === "failed" ? "text-bear-ink" : s.state === "done" ? "text-bull-ink" : "text-muted"}>
                     {s.state === "done" && s.sig ? (
                       <a href={`https://solscan.io/tx/${s.sig}`} target="_blank" rel="noreferrer" className="underline">Bought ↗</a>
                     ) : s.state === "failed" ? (
@@ -179,8 +182,8 @@ export function BuyScreen() {
           )}
 
           {bal && (
-            <section className="mt-6 bg-ink text-white p-5">
-              <p className="text-[13px] text-[#bdbdbd]">Your PreStocks, live value</p>
+            <section className="mt-6 bg-ink text-paper p-5 rounded-[18px]">
+              <p className="text-[13px] text-inv-muted">Your PreStocks, live value</p>
               <p className="font-serif text-[44px] leading-none mt-1 num">{usd(bal.total.usd)}</p>
               <p className="num text-[16px] mt-1">{ngn(bal.total.ngn)}</p>
               <ul className="mt-3 text-[13px]">
@@ -188,13 +191,13 @@ export function BuyScreen() {
                   <li key={h.id} className="flex justify-between py-1">
                     <span>
                       {h.name} · {h.amount.toFixed(6)}
-                      {h.multiplier !== 1 && <span className="text-[#bdbdbd]"> (×{h.multiplier} split-adjusted)</span>}
+                      {h.multiplier !== 1 && <span className="text-inv-muted"> (×{h.multiplier} split-adjusted)</span>}
                     </span>
                     <span className="num">{usd(h.usd)}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-[12px] text-[#bdbdbd]">Prices by CoinGecko</p>
+              <p className="mt-2 text-[12px] text-inv-muted">Prices by CoinGecko</p>
             </section>
           )}
           <div className="mt-6">

@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { SignInButton } from "@/components/SignInButton";
-import { Countdown, Note, PageTitle, PricesByCG, Tabs, pct, pts, usd, useJson } from "@/components/ui";
+import { Countdown, Logo, Note, PageTitle, PricesByCG, Tabs, pct, pts, tintOf, usd, useJson } from "@/components/ui";
 import { TOKENS } from "@/config/tokens";
 
 type Call = "bull" | "bear";
@@ -46,24 +46,24 @@ export function SquadScreen() {
         ]}
       />
       {ready && !wallet && (
-        <div className="mt-4 border border-ink p-4 flex flex-col gap-3">
+        <div className="mt-4 card p-4 flex flex-col gap-3">
           <p className="text-[14px]">Sign in to see your squad.</p>
           <SignInButton big />
         </div>
       )}
-      {q.error && <p className="mt-4 text-bear text-[14px]">{q.error}</p>}
+      {q.error && <p className="mt-4 text-bear-ink text-[14px]">{q.error}</p>}
 
       {live && (
         <section className="mt-6">
-          <div className="bg-ink text-white p-5">
-            <p className="text-[13px] text-[#bdbdbd]">{league === "global" ? "This gameweek" : "Today's Sprint"} ends in</p>
+          <div className="bg-ink text-paper p-5 rounded-[18px]">
+            <p className="text-[13px] text-inv-muted">{league === "global" ? "This gameweek" : "Today's Sprint"} ends in</p>
             <p className="font-serif text-[44px] leading-none mt-1">
               <Countdown to={live.round.endsAt} />
             </p>
             {live.squad && (
               <p className="mt-3 text-[15px]">
                 Live score <b className="num text-[22px] ml-1">{pts(live.squad.points)}</b> pts
-                {live.squad.chip && <span className="ml-2 text-[13px] text-[#bdbdbd]">· {CHIP_NAME[live.squad.chip]}</span>}
+                {live.squad.chip && <span className="ml-2 text-[13px] text-inv-muted">· {CHIP_NAME[live.squad.chip]}</span>}
               </p>
             )}
           </div>
@@ -74,14 +74,15 @@ export function SquadScreen() {
           ) : !live.round.startPrices ? (
             <p className="mt-4 text-[14px] text-muted">Locked. Start prices are being calculated; scores appear within the hour.</p>
           ) : (
-            <ul className="mt-2">
+            <ul className="mt-3 grid gap-3">
               {(live.squad.breakdown ?? []).map((p) => (
-                <li key={p.coingeckoId} className="py-4 border-b border-rule">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-serif text-[26px] leading-none">
-                      {nameOf(p.coingeckoId)} {p.coingeckoId === live.squad!.captain && <i className="text-[15px] text-bear">captain ×{p.multiplier}</i>}
+                <li key={p.coingeckoId} className={`card p-4 ${tintOf(p.coingeckoId)}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex items-center gap-3 font-serif text-[26px] leading-none">
+                      <Logo id={p.coingeckoId} size={36} />
+                      {nameOf(p.coingeckoId)} {p.coingeckoId === live.squad!.captain && <i className="text-[15px] text-bear-ink">captain ×{p.multiplier}</i>}
                     </span>
-                    <span className={`num text-[20px] font-semibold ${p.points >= 0 ? "text-bull" : "text-bear"}`}>{pts(p.points)}</span>
+                    <span className={`num text-[20px] font-semibold ${p.points >= 0 ? "text-bull-ink" : "text-bear-ink"}`}>{pts(p.points)}</span>
                   </div>
                   <div className="mt-1 flex justify-between text-[13px] text-muted">
                     <span>
@@ -96,9 +97,9 @@ export function SquadScreen() {
                 </li>
               ))}
               {live.squad.transfer_hit > 0 && (
-                <li className="py-3 border-b border-rule flex justify-between text-[14px]">
+                <li className="card px-4 py-3 flex justify-between text-[14px]">
                   <span>Transfer hits</span>
-                  <span className="num text-bear">−{live.squad.transfer_hit}</span>
+                  <span className="num text-bear-ink">−{live.squad.transfer_hit}</span>
                 </li>
               )}
             </ul>
@@ -108,10 +109,10 @@ export function SquadScreen() {
           </div>
           {live.squad && (
             <div className="mt-4 grid grid-cols-2 gap-2">
-              <Link href={`/leaderboard?league=${league}`} className="h-12 border border-ink inline-flex items-center justify-center text-[14px]">
+              <Link href={`/leaderboard?league=${league}`} className="h-12 pill border-[1.5px] border-ink bg-card inline-flex items-center justify-center text-[14px]">
                 See the table
               </Link>
-              <Link href="/buy" className="h-12 bg-ink text-white inline-flex items-center justify-center text-[14px]">
+              <Link href="/buy" className="h-12 pill bg-ink text-paper inline-flex items-center justify-center text-[14px] font-medium">
                 Buy my squad
               </Link>
             </div>
@@ -121,27 +122,28 @@ export function SquadScreen() {
 
       {open && (
         <section className="mt-8">
-          <div className="flex items-baseline justify-between border-b border-ink pb-1">
+          <div className="flex items-baseline justify-between pb-1">
             <h2 className="font-serif text-[26px]">Next round</h2>
             <span className="text-[13px] text-muted">
               locks in <Countdown to={open.round.startsAt} />
             </span>
           </div>
           {open.squad ? (
-            <ul>
+            <ul className="card overflow-hidden">
               {open.squad.picks.map((p) => (
-                <li key={p.coingeckoId} className="flex justify-between py-3 border-b border-rule text-[15px]">
-                  <span>
-                    {nameOf(p.coingeckoId)} {p.coingeckoId === open.squad!.captain && <i className="font-serif text-bear">captain</i>}
+                <li key={p.coingeckoId} className="flex items-center justify-between px-4 py-3 border-b border-rule last:border-b-0 text-[15px]">
+                  <span className="flex items-center gap-3">
+                    <Logo id={p.coingeckoId} size={28} />
+                    {nameOf(p.coingeckoId)} {p.coingeckoId === open.squad!.captain && <i className="font-serif text-bear-ink">captain</i>}
                   </span>
-                  <span className={p.call === "bull" ? "text-bull" : "text-bear"}>{p.call === "bull" ? "Bull ↑" : "Bear ↓"}</span>
+                  <span className={p.call === "bull" ? "text-bull-ink" : "text-bear-ink"}>{p.call === "bull" ? "Bull ↑" : "Bear ↓"}</span>
                 </li>
               ))}
             </ul>
           ) : (
             <p className="mt-3 text-[14px] text-muted">No squad yet for the next round.</p>
           )}
-          <Link href={`/pick?league=${league}`} className="mt-4 h-12 border border-ink flex items-center justify-center text-[14px]">
+          <Link href={`/pick?league=${league}`} className="mt-4 h-12 pill border-[1.5px] border-ink bg-card flex items-center justify-center text-[14px]">
             {open.squad ? "Edit next round's squad" : "Pick a squad"}
           </Link>
         </section>
