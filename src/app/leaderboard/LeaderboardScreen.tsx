@@ -80,7 +80,10 @@ export function LeaderboardScreen() {
         ))}
         {q.data && q.data.entries.length === 0 && <p className="py-6 text-[14px] text-muted">No squads in this round yet.</p>}
       </ol>
-      <p className="mt-3 text-[12px] text-muted">Scores from CoinGecko prices, updated hourly. Prices by CoinGecko.</p>
+      <p className="mt-3 text-[12px] text-muted">
+        Scores from CoinGecko prices, updated hourly. Prices by CoinGecko.
+        {q.data?.entries.some((e) => e.wallet.startsWith("demo-")) && " Rows marked Demo are seeded demo managers; they can't win prizes."}
+      </p>
 
       {share && q.data?.me && wallet && (
         <ShareCard

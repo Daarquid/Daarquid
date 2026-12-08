@@ -1,7 +1,7 @@
 "use client";
 import { useAuth } from "./AuthProvider";
 
-export const short = (w: string) => `${w.slice(0, 4)}…${w.slice(-4)}`;
+export const short = (w: string) => (w.startsWith("demo-") ? `Demo · ${w.slice(5, 9)}` : `${w.slice(0, 4)}…${w.slice(-4)}`);
 
 export function SignInButton({ big = false }: { big?: boolean }) {
   const { wallet, ready, busy, error, hasWallet, signIn, signOut } = useAuth();
