@@ -47,3 +47,10 @@ branch `claude/confident-cori-aj01yu`.
 - All 3 swaps returned "Insufficient funds": wallet 9oM6…VQgD had 0 USDC (0.082 SOL). No money moved; the app behaved correctly.
 - Added a pre-check: Buy screen shows wallet USDC/SOL (from /api/balances `funds`) and disables Buy when USDC < amount or SOL < 0.02. Deployed.
 - Next: the user adds ~$3 USDC to 9oM6…VQgD and retries.
+
+## 2026-12-08 · $2 buy test PASSED ✅
+- 3 mainnet swaps (Oura, Anduril, Polymarket), $0.666666 each, all Success; recorded in `purchases`.
+  - Oura 5jLFoYfg… · Anduril QDoXwatj… · Polymarket 3825PhjN…
+- Referral fee arrived: 0.009999 USDC in fee account 6NQbBJ8q… (3 × 3,333 = 0.5% each).
+- Balances are split-adjusted correctly: Oura raw 11,537,130 → 0.02307 shown (×2 multiplier). Total ≈ $1.97 / ₦2,666.
+- Part 4 done. Next: CoinGecko Analyst key (by Dec 12), overnight cron re-check, then Part 5 (README, seed, video script).
