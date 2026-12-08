@@ -95,3 +95,8 @@ alter table winners enable row level security;
 alter table purchases enable row level security;
 alter view latest_prices set (security_invoker = true);
 alter view latest_liquidity set (security_invoker = true);
+
+-- Newer Supabase projects don't auto-grant API roles on new tables: give the server role (service_role) access.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;
