@@ -6,6 +6,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { SignInButton } from "@/components/SignInButton";
 import { Countdown, Logo, Note, PageTitle, PricesByCG, Sparkline, Tabs, pct, useJson } from "@/components/common";
 import { TiltCard } from "@/components/ui/tilt-card";
+import { celebrate } from "@/components/ui/confetti";
 import { NumberTicker } from "@/components/ui/number-ticker";
 
 type Call = "bull" | "bear";
@@ -93,7 +94,8 @@ export function PickScreen() {
     const j = await r.json();
     setSaving(false);
     if (r.ok) {
-      setMsg({ ok: true, text: j.transferHit ? `Saved. ${j.transfers} transfers, −${j.transferHit} pts.` : "Squad saved." });
+      setMsg({ ok: true, text: j.transferHit ? `Locked in. ${j.transfers} transfers, −${j.transferHit} pts.` : "Squad locked in. Good luck!" });
+      celebrate();
       mine.reload();
     } else setMsg({ ok: false, text: j.error ?? "Could not save" });
   }
@@ -271,7 +273,7 @@ export function PickScreen() {
               </Link>
             )}
           </div>
-          {msg && <p className={`mt-2 text-[13px] ${msg.ok ? "text-ink" : "text-neg"}`}>{msg.text}</p>}
+          {msg && <p className={`mt-2 text-[13px] ${msg.ok ? "text-ink font-medium" : "text-neg"}`}>{msg.text}</p>}
         </div>
       </div>
     </div>
