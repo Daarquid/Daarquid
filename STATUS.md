@@ -70,3 +70,4 @@ branch `claude/confident-cori-aj01yu`.
 - Two-finger trackpad swipe (Mac) or one-finger swipe (phone) moves between pages: Home → Pick → My squad → Table → Winners → Buy. Pages slide in from the swipe direction (off under reduced motion).
 - 2026-12-09: Removed the animated background lines from the Home hero (they made Chrome flicker on load); "See this week's companies" button made solid. Headline letter animation kept.
 - 2026-12-09: CoinGecko Analyst key installed (.env.local + Vercel production), CG_PLAN=analyst; live pool and cron snapshot verified on pro-api.
+- 2026-12-09: Seeded 24 demo managers (gw-2026-12-07 + today's Sprint). New README for judges (rules, CoinGecko endpoints, Solana usage, screenshots in docs/screenshots). 2:11 captioned demo video recorded from the live site (not in the repo; the user uploads it).
