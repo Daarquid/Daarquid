@@ -69,3 +69,4 @@ branch `claude/confident-cori-aj01yu`.
 - Header: inline nav pills on desktop + a 6-step progress bar.
 - Two-finger trackpad swipe (Mac) or one-finger swipe (phone) moves between pages: Home → Pick → My squad → Table → Winners → Buy. Pages slide in from the swipe direction (off under reduced motion).
 - 2026-12-09: Removed the animated background lines from the Home hero (they made Chrome flicker on load); "See this week's companies" button made solid. Headline letter animation kept.
+- 2026-12-09: CoinGecko Analyst key installed (.env.local + Vercel production), CG_PLAN=analyst; live pool and cron snapshot verified on pro-api.
