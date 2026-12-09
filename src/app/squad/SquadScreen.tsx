@@ -4,7 +4,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { SignInButton } from "@/components/SignInButton";
-import { Countdown, Logo, Note, PageTitle, PricesByCG, Tabs, pct, pts, tintOf, usd, useJson } from "@/components/common";
+import { Countdown, LiveBadge, Logo, Note, PageTitle, PointsChip, PricesByCG, Tabs, pct, usd, useJson } from "@/components/common";
+import { NumberTicker } from "@/components/ui/number-ticker";
 import { TOKENS } from "@/config/tokens";
 
 type Call = "bull" | "bear";
@@ -55,17 +56,23 @@ export function SquadScreen() {
 
       {live && (
         <section className="mt-6">
-          <div className="bg-ink text-paper p-5 rounded-[18px]">
-            <p className="text-[13px] text-inv-muted">{league === "global" ? "This gameweek" : "Today's Sprint"} ends in</p>
-            <p className="font-serif text-[44px] leading-none mt-1">
-              <Countdown to={live.round.endsAt} />
+          <div className="bg-ink text-paper p-6 rounded-[20px]">
+            <div className="flex items-center justify-between text-inv-muted">
+              <LiveBadge label={league === "global" ? "Gameweek live" : "Sprint live"} />
+              {live.squad?.chip && <span className="captain-badge !bg-paper !text-captain">{CHIP_NAME[live.squad.chip]}</span>}
+            </div>
+            {live.squad ? (
+              <>
+                <p className="eyebrow !text-inv-muted mt-5">Live score</p>
+                <p className="font-serif text-[72px] leading-none mt-1">
+                  <NumberTicker value={live.squad.points} decimals={Number.isInteger(live.squad.points) ? 0 : 1} />
+                  <span className="text-[22px] font-sans text-inv-muted ml-2">pts</span>
+                </p>
+              </>
+            ) : null}
+            <p className="mt-4 text-[13px] text-inv-muted">
+              Ends in <Countdown to={live.round.endsAt} className="text-paper font-semibold" />
             </p>
-            {live.squad && (
-              <p className="mt-3 text-[15px]">
-                Live score <b className="num text-[22px] ml-1">{pts(live.squad.points)}</b> pts
-                {live.squad.chip && <span className="ml-2 text-[13px] text-inv-muted">· {CHIP_NAME[live.squad.chip]}</span>}
-              </p>
-            )}
           </div>
           {!live.squad ? (
             <p className="mt-4 text-[14px] text-muted">
@@ -76,13 +83,16 @@ export function SquadScreen() {
           ) : (
             <ul className="mt-3 grid gap-3">
               {(live.squad.breakdown ?? []).map((p) => (
-                <li key={p.coingeckoId} className={`card p-4 ${tintOf(p.coingeckoId)}`}>
+                <li key={p.coingeckoId} className="card p-4">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="flex items-center gap-3 font-serif text-[26px] leading-none">
-                      <Logo id={p.coingeckoId} size={36} />
-                      {nameOf(p.coingeckoId)} {p.coingeckoId === live.squad!.captain && <i className="text-[15px] text-neg">captain ×{p.multiplier}</i>}
+                    <span className="flex items-center gap-3 font-serif text-[28px] leading-none min-w-0">
+                      <Logo id={p.coingeckoId} size={38} />
+                      <span className="truncate">{nameOf(p.coingeckoId)}</span>
                     </span>
-                    <span className={`num text-[20px] font-semibold ${p.points >= 0 ? "text-ink" : "text-neg"}`}>{pts(p.points)}</span>
+                    <span className="flex items-center gap-2 shrink-0">
+                      {p.coingeckoId === live.squad!.captain && <span className="captain-badge">C ×{p.multiplier}</span>}
+                      <PointsChip value={p.points} className="text-[16px]" />
+                    </span>
                   </div>
                   <div className="mt-1 flex justify-between text-[13px] text-muted">
                     <span>
@@ -99,7 +109,7 @@ export function SquadScreen() {
               {live.squad.transfer_hit > 0 && (
                 <li className="card px-4 py-3 flex justify-between text-[14px]">
                   <span>Transfer hits</span>
-                  <span className="num text-neg">−{live.squad.transfer_hit}</span>
+                  <PointsChip value={-live.squad.transfer_hit} animate={false} />
                 </li>
               )}
             </ul>
@@ -123,7 +133,7 @@ export function SquadScreen() {
       {open && (
         <section className="mt-8">
           <div className="flex items-baseline justify-between pb-1">
-            <h2 className="font-serif text-[26px]">Next round</h2>
+            <h2 className="font-serif text-[30px] leading-none">Next round</h2>
             <span className="text-[13px] text-muted">
               locks in <Countdown to={open.round.startsAt} />
             </span>
@@ -134,7 +144,7 @@ export function SquadScreen() {
                 <li key={p.coingeckoId} className="flex items-center justify-between px-4 py-3 border-b border-rule last:border-b-0 text-[15px]">
                   <span className="flex items-center gap-3">
                     <Logo id={p.coingeckoId} size={28} />
-                    {nameOf(p.coingeckoId)} {p.coingeckoId === open.squad!.captain && <i className="font-serif text-neg">captain</i>}
+                    {nameOf(p.coingeckoId)} {p.coingeckoId === open.squad!.captain && <span className="captain-badge">Captain</span>}
                   </span>
                   <span className={p.call === "bull" ? "text-ink" : "text-neg"}>{p.call === "bull" ? "Bull ↑" : "Bear ↓"}</span>
                 </li>

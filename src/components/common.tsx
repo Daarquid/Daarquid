@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { TOKENS } from "@/config/tokens";
+import { NumberTicker } from "@/components/ui/number-ticker";
 
 /** Card fill for a company (all cards share the surface colour in this theme). */
 export const tintOf = (id: string) => (id ? "bg-surface" : "bg-surface");
@@ -152,4 +153,26 @@ export function PageTitle({ title, sub }: { title: string; sub?: React.ReactNode
 
 export function Note({ children }: { children: React.ReactNode }) {
   return <p className="bg-surface-sunken border border-rule rounded-2xl px-4 py-3 text-[14px] leading-relaxed">{children}</p>;
+}
+
+/** Points chip: live green for positive, brick for negative (the only places green is used, with the live dot). */
+export function PointsChip({ value, className = "", animate = true }: { value: number; className?: string; animate?: boolean }) {
+  const v = Math.round(value * 10) / 10;
+  const cls = v > 0 ? "chip-pos" : v < 0 ? "chip-neg" : "chip-zero";
+  const decimals = Number.isInteger(v) ? 0 : 1;
+  return (
+    <span className={`${cls} inline-flex items-baseline ${className}`}>
+      {animate ? <NumberTicker value={Math.abs(v)} prefix={v > 0 ? "+" : v < 0 ? "−" : ""} decimals={decimals} /> : pts(v)}
+    </span>
+  );
+}
+
+/** Green pulsing dot + "Live" label. */
+export function LiveBadge({ label = "Live" }: { label?: string }) {
+  return (
+    <span className="inline-flex items-center gap-2 eyebrow !text-current">
+      <span className="live-dot" aria-hidden="true" />
+      {label}
+    </span>
+  );
 }

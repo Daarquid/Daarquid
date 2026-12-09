@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { SignInButton } from "@/components/SignInButton";
-import { Logo, Note, PageTitle, PricesByCG, ngn, tintOf, usd, useJson } from "@/components/common";
+import { Logo, Note, PageTitle, PricesByCG, usd, useJson } from "@/components/common";
+import { NumberTicker } from "@/components/ui/number-ticker";
 import { TOKENS } from "@/config/tokens";
 
 type Call = "bull" | "bear";
@@ -103,7 +104,7 @@ export function BuyScreen() {
         <>
           <ul className="grid gap-2">
             {bulls.map((t) => (
-              <li key={t.coingeckoId} className={`card ${tintOf(t.coingeckoId)} flex items-center justify-between px-4 py-3`}>
+              <li key={t.coingeckoId} className="card flex items-center justify-between px-4 py-3">
                 <span className="flex items-center gap-3 font-serif text-[24px] leading-none">
                   <Logo id={t.coingeckoId} size={32} />
                   {t.name}
@@ -182,10 +183,14 @@ export function BuyScreen() {
           )}
 
           {bal && (
-            <section className="mt-6 bg-ink text-paper p-5 rounded-[18px]">
-              <p className="text-[13px] text-inv-muted">Your PreStocks, live value</p>
-              <p className="font-serif text-[44px] leading-none mt-1 num">{usd(bal.total.usd)}</p>
-              <p className="num text-[16px] mt-1">{ngn(bal.total.ngn)}</p>
+            <section className="mt-6 bg-ink text-paper p-6 rounded-[20px]">
+              <p className="eyebrow !text-inv-muted">Your squad value · live</p>
+              <p className="font-serif text-[56px] leading-none mt-1">
+                <NumberTicker value={bal.total.usd} prefix="$" decimals={2} />
+              </p>
+              <p className="text-[16px] mt-1">
+                <NumberTicker value={bal.total.ngn} prefix="₦" delay={0.2} />
+              </p>
               <ul className="mt-3 text-[13px]">
                 {bal.holdings.map((h) => (
                   <li key={h.id} className="flex justify-between py-1">
