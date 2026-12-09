@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { SignInButton } from "@/components/SignInButton";
-import { Countdown, Logo, Note, PageTitle, PricesByCG, Sparkline, Tabs, pct, tintOf, usd, useJson } from "@/components/ui";
+import { Countdown, Logo, Note, PageTitle, PricesByCG, Sparkline, Tabs, pct, tintOf, usd, useJson } from "@/components/common";
 
 type Call = "bull" | "bear";
 type Chip = "triple_captain" | "weekend_warrior" | "free_hit";
@@ -128,7 +128,7 @@ export function PickScreen() {
           <SignInButton big />
         </div>
       )}
-      {pool.error && <p className="mt-4 text-bear-ink text-[14px]">{pool.error}</p>}
+      {pool.error && <p className="mt-4 text-neg text-[14px]">{pool.error}</p>}
 
       <div className="mt-4 flex items-baseline justify-between gap-3">
         <p className="text-[13px] text-muted">Tap Bull or Bear to add a company. Tap again to remove.</p>
@@ -148,12 +148,12 @@ export function PickScreen() {
                 </span>
                 <span className="flex items-center gap-1.5 shrink-0">
                   {isCap && <span className="pill bg-ink text-paper text-[12px] px-2.5 py-1">Captain ×2</span>}
-                  <span className="pill border-[1.5px] border-ink text-[12px] px-2.5 py-0.5 num font-semibold">{t.credits} cr</span>
+                  <span className="pill border border-ink text-[12px] px-2.5 py-0.5 num font-semibold">{t.credits} cr</span>
                 </span>
               </div>
               <div className="mt-3 flex items-baseline justify-between">
                 <span className="num text-[20px] font-semibold">{usd(t.price)}</span>
-                <span className={`num text-[14px] font-semibold ${t.change24h == null ? "text-muted" : t.change24h >= 0 ? "text-bull-ink" : "text-bear-ink"}`}>
+                <span className={`num text-[14px] font-semibold ${t.change24h == null ? "text-muted" : t.change24h >= 0 ? "text-ink" : "text-neg"}`}>
                   {pct(t.change24h)} · 24h
                 </span>
               </div>
@@ -171,7 +171,7 @@ export function PickScreen() {
                       key={c}
                       onClick={() => toggle(t.id, c)}
                       aria-pressed={sel === c}
-                      className={`h-11 flex-1 pill border-[1.5px] border-ink text-[15px] font-medium transition-colors ${sel === c ? (c === "bull" ? "bg-bull text-white" : "bg-bear text-white") : "bg-card"}`}
+                      className={`h-11 flex-1 pill border border-ink text-[15px] font-medium transition-colors ${sel === c ? (c === "bull" ? "bg-bull text-white" : "bg-bear text-white") : "bg-surface"}`}
                     >
                       {c === "bull" ? "Bull ↑" : "Bear ↓"}
                     </button>
@@ -180,7 +180,7 @@ export function PickScreen() {
                     <button
                       onClick={() => setCaptain(isCap ? null : t.id)}
                       aria-pressed={isCap}
-                      className={`h-11 px-4 pill border-[1.5px] border-ink text-[14px] ${isCap ? "bg-ink text-paper" : "bg-card"}`}
+                      className={`h-11 px-4 pill border border-ink text-[14px] ${isCap ? "bg-ink text-paper" : "bg-surface"}`}
                     >
                       {isCap ? "Captain ✓" : "Captain"}
                     </button>
@@ -205,7 +205,7 @@ export function PickScreen() {
                   disabled={used}
                   onClick={() => setChip(chip === c.id ? null : c.id)}
                   aria-pressed={chip === c.id}
-                  className={`text-left p-3 rounded-2xl border-[1.5px] border-ink ${chip === c.id ? "bg-ink text-paper" : "bg-card"} disabled:opacity-40`}
+                  className={`text-left p-3 rounded-2xl border border-ink ${chip === c.id ? "bg-ink text-paper" : "bg-surface"} disabled:opacity-40`}
                 >
                   <span className="font-medium">{c.name}</span>
                   <span className={`block text-[13px] ${chip === c.id ? "text-inv-muted" : "text-muted"}`}>
@@ -233,9 +233,9 @@ export function PickScreen() {
               {ids.length}/3 picks{captain ? "" : " · no captain"}
               {transfers > 0 && ` · ${transfers} transfer${transfers > 1 ? "s" : ""}${hit ? ` (−${hit})` : ""}`}
             </span>
-            <span className={`num ${spent > BUDGET ? "text-bear-ink font-semibold" : ""}`}>{spent} of {BUDGET} credits</span>
+            <span className={`num ${spent > BUDGET ? "text-neg font-semibold" : ""}`}>{spent} of {BUDGET} credits</span>
           </div>
-          <div className="h-2.5 pill bg-stone border border-ink mt-2 overflow-hidden">
+          <div className="h-2.5 pill bg-surface-sunken border border-ink mt-2 overflow-hidden">
             <div className={`h-full transition-[width] ${spent > BUDGET ? "bg-bear" : "bg-ink"}`} style={{ width: `${Math.min(100, spent)}%` }} />
           </div>
           <div className="mt-3 flex gap-2 items-center">
@@ -247,12 +247,12 @@ export function PickScreen() {
               {saving ? "Saving…" : mine.data?.open.squad ? "Update squad" : "Save squad"}
             </button>
             {mine.data?.open.squad && (
-              <Link href={`/squad?league=${league}`} className="h-12 px-4 pill border-[1.5px] border-ink inline-flex items-center text-[14px]">
+              <Link href={`/squad?league=${league}`} className="h-12 px-4 pill border border-ink inline-flex items-center text-[14px]">
                 My squad
               </Link>
             )}
           </div>
-          {msg && <p className={`mt-2 text-[13px] ${msg.ok ? "text-bull-ink" : "text-bear-ink"}`}>{msg.text}</p>}
+          {msg && <p className={`mt-2 text-[13px] ${msg.ok ? "text-ink" : "text-neg"}`}>{msg.text}</p>}
         </div>
       </div>
     </div>

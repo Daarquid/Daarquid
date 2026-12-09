@@ -3,7 +3,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { APP_NAME } from "@/config/app";
 import { SignInButton } from "./SignInButton";
-import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
   { href: "/pick", label: "Pick" },
@@ -16,13 +15,12 @@ const NAV = [
 export function Header() {
   const path = usePathname();
   return (
-    <header className="border-b-[1.5px] border-ink sticky top-0 bg-paper/95 backdrop-blur z-20">
+    <header className="border-b border-rule sticky top-0 bg-paper/95 backdrop-blur z-20">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         <Link href="/" className="font-serif text-[22px] leading-none truncate">
           {APP_NAME}
         </Link>
         <div className="flex items-center gap-2">
-          <ThemeToggle />
           <SignInButton />
         </div>
       </div>

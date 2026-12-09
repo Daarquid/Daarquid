@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { SignInButton } from "@/components/SignInButton";
-import { Logo, Note, PageTitle, PricesByCG, ngn, tintOf, usd, useJson } from "@/components/ui";
+import { Logo, Note, PageTitle, PricesByCG, ngn, tintOf, usd, useJson } from "@/components/common";
 import { TOKENS } from "@/config/tokens";
 
 type Call = "bull" | "bear";
@@ -120,9 +120,9 @@ export function BuyScreen() {
             inputMode="decimal"
             value={amount}
             onChange={(e) => setAmount(e.target.value.replace(/[^0-9.]/g, ""))}
-            className="mt-1 h-12 w-full rounded-2xl border-[1.5px] border-ink bg-card px-4 text-[16px] num"
+            className="mt-1 h-12 w-full rounded-2xl border border-ink px-4 text-[16px] num"
           />
-          {!valid && <p className="mt-1 text-[13px] text-bear-ink">Enter between ${MIN} and ${MAX}.</p>}
+          {!valid && <p className="mt-1 text-[13px] text-neg">Enter between ${MIN} and ${MAX}.</p>}
           <p className="mt-2 text-[13px] text-muted">
             Includes a small app fee (0.5%) collected through Jupiter. You need a little SOL for network fees.
           </p>
@@ -144,12 +144,12 @@ export function BuyScreen() {
             </p>
           )}
           {noUsdc && valid && (
-            <p className="mt-1 text-[13px] text-bear-ink">
+            <p className="mt-1 text-[13px] text-neg">
               Not enough USDC. Add at least {usd(amt - funds!.usdc)} USDC (on Solana) to this wallet, then come back.
             </p>
           )}
-          {noSol && <p className="mt-1 text-[13px] text-bear-ink">Add about {MIN_SOL} SOL to this wallet to pay network fees.</p>}
-          {wrongWallet && <p className="mt-3 text-[13px] text-bear-ink">Your wallet switched accounts. Sign in again with this wallet.</p>}
+          {noSol && <p className="mt-1 text-[13px] text-neg">Add about {MIN_SOL} SOL to this wallet to pay network fees.</p>}
+          {wrongWallet && <p className="mt-3 text-[13px] text-neg">Your wallet switched accounts. Sign in again with this wallet.</p>}
           {!connected ? (
             <button onClick={signIn} className="mt-4 h-12 w-full pill bg-ink text-paper font-medium">Connect wallet</button>
           ) : (
@@ -167,7 +167,7 @@ export function BuyScreen() {
               {steps.map((s) => (
                 <li key={s.id} className="py-3 border-b border-rule text-[14px] flex items-center justify-between gap-3">
                   <span className="flex items-center gap-2"><Logo id={s.id} size={24} />{s.name}</span>
-                  <span className={s.state === "failed" ? "text-bear-ink" : s.state === "done" ? "text-bull-ink" : "text-muted"}>
+                  <span className={s.state === "failed" ? "text-neg" : s.state === "done" ? "text-ink" : "text-muted"}>
                     {s.state === "done" && s.sig ? (
                       <a href={`https://solscan.io/tx/${s.sig}`} target="_blank" rel="noreferrer" className="underline">Bought ↗</a>
                     ) : s.state === "failed" ? (

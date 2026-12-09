@@ -3,7 +3,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { short } from "@/components/SignInButton";
-import { Countdown, LogoStack, PageTitle, Tabs, pts, useJson } from "@/components/ui";
+import { Countdown, LogoStack, PageTitle, Tabs, pts, useJson } from "@/components/common";
 import { ShareCard } from "@/components/ShareCard";
 
 type Entry = { rank: number; wallet: string; points: number; picks?: { coingeckoId: string }[] };
@@ -50,7 +50,7 @@ export function LeaderboardScreen() {
       </div>
 
       {q.data?.me && (
-        <div className="mt-3 card bg-mint p-4 flex items-center justify-between gap-3">
+        <div className="mt-3 card bg-surface-sunken p-4 flex items-center justify-between gap-3">
           <div>
             <p className="text-[13px] text-muted">Your rank</p>
             <p className="font-serif text-[36px] leading-none">
@@ -71,11 +71,11 @@ export function LeaderboardScreen() {
         {q.data?.entries.map((e) => (
           <li
             key={e.wallet}
-            className={`flex items-center gap-3 px-4 py-3 border-b border-rule last:border-b-0 ${e.wallet === wallet ? "bg-mint" : ""}`}
+            className={`flex items-center gap-3 px-4 py-3 border-b border-rule last:border-b-0 ${e.wallet === wallet ? "bg-surface-sunken" : ""}`}
           >
             <span
               className={`size-8 shrink-0 pill inline-flex items-center justify-center text-[14px] font-semibold num ${
-                e.rank === 1 ? "bg-peach" : e.rank === 2 ? "bg-sky" : e.rank === 3 ? "bg-lilac" : "border border-rule"
+                e.rank === 1 ? "bg-surface-sunken" : e.rank === 2 ? "bg-surface-sunken" : e.rank === 3 ? "bg-surface-sunken" : "border border-rule"
               }`}
             >
               {e.rank}

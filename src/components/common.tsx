@@ -2,9 +2,8 @@
 import { useEffect, useState } from "react";
 import { TOKENS } from "@/config/tokens";
 
-const TINTS = ["bg-peach", "bg-sky", "bg-mint", "bg-lilac"] as const;
-/** Pastel card colour for a company (stable per company). */
-export const tintOf = (id: string) => TINTS[Math.max(0, TOKENS.findIndex((t) => t.coingeckoId === id)) % TINTS.length];
+/** Card fill for a company (all cards share the surface colour in this theme). */
+export const tintOf = (id: string) => (id ? "bg-surface" : "bg-surface");
 
 /** Company token logo (hosted by CoinGecko). */
 export function Logo({ id, size = 32, className = "" }: { id: string; size?: number; className?: string }) {
@@ -18,7 +17,7 @@ export function Logo({ id, size = 32, className = "" }: { id: string; size?: num
       width={size}
       height={size}
       loading="lazy"
-      className={`shrink-0 rounded-full border-[1.5px] border-ink bg-card ${className}`}
+      className={`shrink-0 rounded-full border border-rule bg-surface ${className}`}
       style={{ width: size, height: size }}
     />
   );
@@ -128,7 +127,7 @@ export function Tabs<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="grid gap-1 p-1 pill border-[1.5px] border-ink bg-card" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0,1fr))` }}>
+    <div className="grid gap-1 p-1 pill border border-rule bg-surface" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0,1fr))` }}>
       {options.map((o) => (
         <button
           key={o.value}
@@ -145,12 +144,12 @@ export function Tabs<T extends string>({
 export function PageTitle({ title, sub }: { title: string; sub?: React.ReactNode }) {
   return (
     <div className="pt-6 pb-4">
-      <h1 className="font-serif text-[40px] leading-[1.05] text-balance">{title}</h1>
+      <h1 className="font-serif text-[44px] leading-[1.02] text-balance">{title}</h1>
       {sub && <p className="mt-2 text-[15px] text-muted">{sub}</p>}
     </div>
   );
 }
 
 export function Note({ children }: { children: React.ReactNode }) {
-  return <p className="bg-stone rounded-2xl px-4 py-3 text-[14px] leading-relaxed">{children}</p>;
+  return <p className="bg-surface-sunken border border-rule rounded-2xl px-4 py-3 text-[14px] leading-relaxed">{children}</p>;
 }

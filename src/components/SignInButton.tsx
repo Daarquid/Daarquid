@@ -11,7 +11,7 @@ export function SignInButton({ big = false }: { big?: boolean }) {
   if (!ready) return <span className={`${cls} inline-flex items-center opacity-40`}>…</span>;
   if (wallet)
     return (
-      <button onClick={signOut} className={`${big ? cls : "h-10 px-3 pill border-[1.5px] border-ink text-[14px]"}`} title="Sign out">
+      <button onClick={signOut} className={`${big ? cls : "h-10 px-3 pill border border-ink text-[14px]"}`} title="Sign out">
         {short(wallet)}
       </button>
     );
@@ -20,7 +20,7 @@ export function SignInButton({ big = false }: { big?: boolean }) {
       <button onClick={signIn} disabled={busy} className={`${cls} disabled:opacity-50`}>
         {busy ? (big ? "Check your wallet…" : "Check wallet…") : big ? (hasWallet ? "Connect & sign in" : "Open in Phantom") : "Sign in"}
       </button>
-      {error && big && <p className="text-[13px] text-bear-ink">{error}</p>}
+      {error && big && <p className="text-[13px] text-neg">{error}</p>}
     </div>
   );
 }

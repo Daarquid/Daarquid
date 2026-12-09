@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { SignInButton } from "@/components/SignInButton";
-import { Countdown, Logo, Note, PageTitle, PricesByCG, Tabs, pct, pts, tintOf, usd, useJson } from "@/components/ui";
+import { Countdown, Logo, Note, PageTitle, PricesByCG, Tabs, pct, pts, tintOf, usd, useJson } from "@/components/common";
 import { TOKENS } from "@/config/tokens";
 
 type Call = "bull" | "bear";
@@ -51,7 +51,7 @@ export function SquadScreen() {
           <SignInButton big />
         </div>
       )}
-      {q.error && <p className="mt-4 text-bear-ink text-[14px]">{q.error}</p>}
+      {q.error && <p className="mt-4 text-neg text-[14px]">{q.error}</p>}
 
       {live && (
         <section className="mt-6">
@@ -80,9 +80,9 @@ export function SquadScreen() {
                   <div className="flex items-center justify-between gap-3">
                     <span className="flex items-center gap-3 font-serif text-[26px] leading-none">
                       <Logo id={p.coingeckoId} size={36} />
-                      {nameOf(p.coingeckoId)} {p.coingeckoId === live.squad!.captain && <i className="text-[15px] text-bear-ink">captain ×{p.multiplier}</i>}
+                      {nameOf(p.coingeckoId)} {p.coingeckoId === live.squad!.captain && <i className="text-[15px] text-neg">captain ×{p.multiplier}</i>}
                     </span>
-                    <span className={`num text-[20px] font-semibold ${p.points >= 0 ? "text-bull-ink" : "text-bear-ink"}`}>{pts(p.points)}</span>
+                    <span className={`num text-[20px] font-semibold ${p.points >= 0 ? "text-ink" : "text-neg"}`}>{pts(p.points)}</span>
                   </div>
                   <div className="mt-1 flex justify-between text-[13px] text-muted">
                     <span>
@@ -99,7 +99,7 @@ export function SquadScreen() {
               {live.squad.transfer_hit > 0 && (
                 <li className="card px-4 py-3 flex justify-between text-[14px]">
                   <span>Transfer hits</span>
-                  <span className="num text-bear-ink">−{live.squad.transfer_hit}</span>
+                  <span className="num text-neg">−{live.squad.transfer_hit}</span>
                 </li>
               )}
             </ul>
@@ -109,7 +109,7 @@ export function SquadScreen() {
           </div>
           {live.squad && (
             <div className="mt-4 grid grid-cols-2 gap-2">
-              <Link href={`/leaderboard?league=${league}`} className="h-12 pill border-[1.5px] border-ink bg-card inline-flex items-center justify-center text-[14px]">
+              <Link href={`/leaderboard?league=${league}`} className="h-12 pill border border-ink inline-flex items-center justify-center text-[14px]">
                 See the table
               </Link>
               <Link href="/buy" className="h-12 pill bg-ink text-paper inline-flex items-center justify-center text-[14px] font-medium">
@@ -134,16 +134,16 @@ export function SquadScreen() {
                 <li key={p.coingeckoId} className="flex items-center justify-between px-4 py-3 border-b border-rule last:border-b-0 text-[15px]">
                   <span className="flex items-center gap-3">
                     <Logo id={p.coingeckoId} size={28} />
-                    {nameOf(p.coingeckoId)} {p.coingeckoId === open.squad!.captain && <i className="font-serif text-bear-ink">captain</i>}
+                    {nameOf(p.coingeckoId)} {p.coingeckoId === open.squad!.captain && <i className="font-serif text-neg">captain</i>}
                   </span>
-                  <span className={p.call === "bull" ? "text-bull-ink" : "text-bear-ink"}>{p.call === "bull" ? "Bull ↑" : "Bear ↓"}</span>
+                  <span className={p.call === "bull" ? "text-ink" : "text-neg"}>{p.call === "bull" ? "Bull ↑" : "Bear ↓"}</span>
                 </li>
               ))}
             </ul>
           ) : (
             <p className="mt-3 text-[14px] text-muted">No squad yet for the next round.</p>
           )}
-          <Link href={`/pick?league=${league}`} className="mt-4 h-12 pill border-[1.5px] border-ink bg-card flex items-center justify-center text-[14px]">
+          <Link href={`/pick?league=${league}`} className="mt-4 h-12 pill border border-ink flex items-center justify-center text-[14px]">
             {open.squad ? "Edit next round's squad" : "Pick a squad"}
           </Link>
         </section>

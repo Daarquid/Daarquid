@@ -3,7 +3,8 @@ import { APP_TAGLINE } from "@/config/app";
 import { ACTIVE_TOKENS } from "@/config/tokens";
 import { markets } from "@/lib/coingecko";
 import { SignInButton } from "@/components/SignInButton";
-import { Logo } from "@/components/ui";
+import { Logo } from "@/components/common";
+import { BackgroundPaths } from "@/components/ui/background-paths";
 
 export const revalidate = 120;
 
@@ -11,29 +12,34 @@ export default async function Home() {
   const mk = await markets(ACTIVE_TOKENS.map((t) => t.coingeckoId)).catch(() => []);
   return (
     <div className="fade-in">
-      <section className="pt-10 pb-8">
-        <p className="text-[13px] text-muted">Free to play · Weekly prizes in real PreStocks</p>
-        <h1 className="font-serif text-[48px] sm:text-[64px] leading-[1.0] mt-3 text-balance">{APP_TAGLINE}</h1>
-        <div className="mt-6 flex flex-wrap gap-2" aria-hidden="true">
-          {ACTIVE_TOKENS.map((t) => (
-            <Logo key={t.coingeckoId} id={t.coingeckoId} size={44} />
-          ))}
-        </div>
-        <p className="mt-5 text-[16px] leading-relaxed text-ink max-w-prose">
-          OpenAI, Anthropic, SpaceX and Neuralink have no stock market. Their tokenized PreStocks price on Solana is the only live
-          price anywhere, and it moves 24/7. Pick three, call Bull or Bear, and score from how they move.
+      <BackgroundPaths
+        title={APP_TAGLINE}
+        eyebrow="Members' matchday · Free to play"
+        className="-mx-4 sm:-mx-6 w-auto min-h-[78dvh] py-14"
+      >
+        <p className="text-[16px] leading-relaxed text-ink-soft max-w-md mx-auto">
+          OpenAI, Anthropic, SpaceX and Neuralink have no stock market. Their tokenized PreStocks price on Solana is the
+          only live price anywhere. Pick three, call Bull or Bear, and score from how they move.
         </p>
-        <div className="mt-6 flex flex-col sm:flex-row gap-3">
+        <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center items-center">
           <SignInButton big />
-          <Link href="/pick" className="h-12 px-6 pill border-[1.5px] border-ink bg-card inline-flex items-center justify-center text-[15px]">
-            See this week&apos;s companies
+          <Link href="/pick" className="h-12 px-6 pill border border-ink bg-surface/80 backdrop-blur inline-flex items-center justify-center text-[15px]">
+            See this week&apos;s companies →
           </Link>
         </div>
-      </section>
+        <div className="mt-8 flex flex-wrap justify-center gap-2" aria-hidden="true">
+          {ACTIVE_TOKENS.map((t) => (
+            <Logo key={t.coingeckoId} id={t.coingeckoId} size={36} />
+          ))}
+        </div>
+      </BackgroundPaths>
 
       <section className="py-6">
         <div className="flex items-baseline justify-between pb-2">
-          <h2 className="font-serif text-[28px]">The pool</h2>
+          <div>
+            <p className="eyebrow">This week</p>
+            <h2 className="font-serif text-[34px] leading-none mt-1">The pool</h2>
+          </div>
           <span className="text-[12px] text-muted">Prices by CoinGecko</span>
         </div>
         <ul className="card overflow-hidden">
@@ -47,7 +53,7 @@ export default async function Home() {
                 <span className="num text-[15px]">
                   {m ? m.current_price.toLocaleString("en-US", { style: "currency", currency: "USD" }) : "—"}
                 </span>
-                <span className={`num text-[13px] w-16 text-right ${ch == null ? "text-muted" : ch >= 0 ? "text-bull-ink" : "text-bear-ink"}`}>
+                <span className={`num text-[13px] w-16 text-right ${ch == null ? "text-muted" : ch >= 0 ? "text-ink" : "text-neg"}`}>
                   {ch == null ? "" : `${ch >= 0 ? "+" : ""}${ch.toFixed(1)}%`}
                 </span>
               </li>
@@ -62,15 +68,17 @@ export default async function Home() {
           ["Bull or Bear", "10 points for every 1% move the way you called it. Your captain scores double."],
           ["Win real tokens", "Top of the weekly table wins PreStocks paid straight to their wallet."],
         ].map(([h, b], i) => (
-          <div key={h} className={`card p-4 ${["bg-peach", "bg-sky", "bg-mint"][i]}`}>
-            <h3 className="font-serif text-[24px]">{h}</h3>
-            <p className="text-[14px] mt-1 leading-relaxed">{b}</p>
+          <div key={h} className="card p-5">
+            <p className="eyebrow">Rule {String(i + 1).padStart(2, "0")}</p>
+            <h3 className="font-serif text-[28px] leading-tight mt-1">{h}</h3>
+            <p className="text-[14px] mt-1 leading-relaxed text-ink-soft">{b}</p>
           </div>
         ))}
       </section>
 
-      <section className="mt-6 bg-ink text-paper p-5 rounded-[18px]">
-        <h2 className="font-serif text-[28px]">Daily Sprint</h2>
+      <section className="mt-6 bg-ink text-paper p-6 rounded-[20px]">
+        <p className="eyebrow flex items-center gap-2 !text-inv-muted"><span className="live-dot" /> Live every day</p>
+        <h2 className="font-serif text-[36px] leading-none mt-2">Daily Sprint</h2>
         <p className="text-[14px] text-inv-muted mt-1">Same rules, 24 hours. A full round finishes every day at 00:00 UTC.</p>
         <Link href="/pick?league=sprint" className="mt-4 inline-flex h-11 px-5 pill items-center bg-paper text-ink text-[14px] font-medium">
           Enter today&apos;s Sprint

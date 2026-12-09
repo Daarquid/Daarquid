@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { PageTitle } from "@/components/ui";
+import { PageTitle } from "@/components/common";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Winners" };
@@ -12,7 +12,7 @@ export default async function Winners() {
   return (
     <div className="fade-in">
       <PageTitle title="Winners" sub="Weekly prizes are paid in PreStocks tokens from the sponsor treasury, straight to winners' wallets." />
-      <div className="card bg-peach p-4 text-[14px] leading-relaxed">
+      <div className="card bg-surface-sunken p-4 text-[14px] leading-relaxed">
         <b>Prizes each gameweek:</b> 1st $50 · 2nd $25 · 3rd $10 of OpenAI PreStocks. No purchase needed to play or win.
       </div>
       {rounds.length === 0 && <p className="mt-6 text-[14px] text-muted">The first gameweek is still running. Winners appear here with on-chain payout links.</p>}
