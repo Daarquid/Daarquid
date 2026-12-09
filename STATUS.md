@@ -68,3 +68,4 @@ branch `claude/confident-cori-aj01yu`.
 - Pages now use the full width (max 1280px) instead of a narrow centre column: Pick cards in 3 columns, My squad live/next side by side, Table with controls left and podium right, Buy steps beside the value panel, Winners in 2 columns.
 - Header: inline nav pills on desktop + a 6-step progress bar.
 - Two-finger trackpad swipe (Mac) or one-finger swipe (phone) moves between pages: Home → Pick → My squad → Table → Winners → Buy. Pages slide in from the swipe direction (off under reduced motion).
+- 2026-12-09: Removed the animated background lines from the Home hero (they made Chrome flicker on load); "See this week's companies" button made solid. Headline letter animation kept.

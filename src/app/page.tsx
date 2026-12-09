@@ -23,7 +23,7 @@ export default async function Home() {
         </p>
         <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center items-center">
           <SignInButton big />
-          <Link href="/pick" className="h-12 px-6 pill border border-ink bg-surface/80 backdrop-blur inline-flex items-center justify-center text-[15px]">
+          <Link href="/pick" className="h-12 px-6 pill border border-ink bg-surface inline-flex items-center justify-center text-[15px]">
             See this week&apos;s companies →
           </Link>
         </div>
