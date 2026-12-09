@@ -59,3 +59,7 @@ branch `claude/confident-cori-aj01yu`.
 - C3 Gallery Warm look, light + dark mode (toggle in header), CoinGecko logos on every screen, Anthropic + SpaceX added (pool = 9).
 - Design board: https://claude.ai/artifact/BrerkvrjrLrXP69jmsPpzE (C1/C2/C3 row on top).
 - Network: coin-images.coingecko.com added to the environment allowlist.
+
+## 2026-12-09 · Members' matchday restyle shipped
+- New look on every screen (cream, ink, hairlines, serif titles, pill buttons; green only for positive points + live dot; purple captain badge).
+- 21st.dev components: Background Paths (home hero), Tilt Card (pick cards), Number Ticker (prices, credits, live score, rank, squad value), Leaderboard (podium + arrows + pinned you), Confetti (on squad save).

@@ -23,3 +23,11 @@
 - Company logos are CoinGecko's token images (coin-images.coingecko.com), stored as `logo` in src/config/tokens.ts and rendered with a plain <img>.
 - Added Anthropic (Pren1FvF…) and SpaceX (PreANxuX…) PreStocks: both on CoinGecko, Token-2022 with scaledUiAmount, liquidity ~$210K each, Jupiter routes OK. Rounds created before they joined have no credit price for them → DEFAULT_CREDITS (33).
 - Table rows show each manager's three picks as logos (only for rounds that have already locked).
+
+## 2026-12-09 · "Members' matchday" restyle (visual only)
+- Light mode only; dark mode and its toggle removed (user's call). Theme lives in src/app/globals.css (palette + shadcn tokens).
+- shadcn structure added: components.json, src/lib/utils.ts (cn), src/components/ui/ (button, avatar, background-paths, tilt-card, number-ticker, leaderboard, confetti). Our own helpers moved from components/ui.tsx to components/common.tsx so components/ui/ holds only shadcn-style components.
+- 21st.dev components were added from the code the user pasted, not via the CLI, so no 21st.dev API key is stored.
+- All animation uses `motion` (motion/react). Background Paths halved to 18 paths per side for Phantom's in-app browser; Tilt Card is flat on touch and reduced motion; tickers render plain text under reduced motion; live prices only roll when they change.
+- Leaderboard movement arrows compare with the ranks this phone saw on its last visit (localStorage, baseline refreshed hourly); the API has no previous-rank data and was not changed.
+- Disclaimer kept as "Not affiliated with PreStocks · Not financial advice · 18+" (the user's request to say "Built by a PreStocks affiliate" contradicts the brief; flagged to the user).

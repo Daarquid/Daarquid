@@ -16,10 +16,14 @@ interface NumberTickerProps {
   decimals?: number;
   duration?: number;
   direction?: "up" | "down";
+  /** Roll in from 0 when first shown (default). Off: show the value at once and only roll when it changes (live prices). */
+  rollOnMount?: boolean;
 }
 
-function Digit({ digit, delay, direction }: { digit: number; delay: number; direction: "up" | "down" }) {
-  const from = direction === "up" ? 10 : -10;
+const H = "1.2em";
+
+function Digit({ digit, delay, direction, roll }: { digit: number; delay: number; direction: "up" | "down"; roll: boolean }) {
+  const from = roll ? (direction === "up" ? 10 : -10) : digit;
   const spring = useSpring(from, { stiffness: 60, damping: 20, mass: 0.8 });
   const y = useTransform(spring, (v) => {
     const current = ((v % 10) + 10) % 10;
@@ -31,11 +35,10 @@ function Digit({ digit, delay, direction }: { digit: number; delay: number; dire
   }, [digit, delay, spring]);
 
   return (
-    <span className="relative inline-block overflow-hidden align-baseline" style={{ height: "1.15em", width: "0.62em" }}>
-      <span className="invisible">0</span>
+    <span className="relative inline-block overflow-hidden" style={{ height: H, lineHeight: H, width: "0.62em" }}>
       <motion.span className="absolute inset-x-0 top-0 flex flex-col items-center" style={{ y }}>
         {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
-          <span key={n} className="flex items-center justify-center" style={{ height: "1.15em" }}>
+          <span key={n} className="block text-center" style={{ height: H, lineHeight: H }}>
             {n}
           </span>
         ))}
@@ -60,6 +63,7 @@ export function NumberTicker({
   decimals = 0,
   duration = 1.2,
   direction = "up",
+  rollOnMount = true,
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
@@ -76,18 +80,18 @@ export function NumberTicker({
   const digitCount = chars.filter((c) => /\d/.test(c)).length || 1;
 
   return (
-    <span ref={ref} className={cn("inline-flex items-baseline tabular-nums", className)} aria-label={label}>
-      <span aria-hidden="true" className="inline-flex items-baseline">
+    <span ref={ref} className={cn("inline-block tabular-nums whitespace-nowrap", className)} style={{ verticalAlign: "-0.27em" }} aria-label={label}>
+      <span aria-hidden="true" className="inline-flex" style={{ height: H, lineHeight: H }}>
         {prefix && <span>{prefix}</span>}
         {chars.map((char, i) => {
           if (/\d/.test(char)) {
             const stagger = delay + (digitIndex / digitCount) * duration * 0.6;
             digitIndex++;
-            return isInView ? (
-              <Digit key={i} digit={parseInt(char)} delay={stagger} direction={direction} />
+            return isInView || !rollOnMount ? (
+              <Digit key={i} digit={parseInt(char)} delay={rollOnMount ? stagger : 0} direction={direction} roll={rollOnMount} />
             ) : (
-              <span key={i} className="inline-block" style={{ width: "0.62em" }}>
-                0
+              <span key={i} className="inline-block text-center" style={{ width: "0.62em" }}>
+                {char}
               </span>
             );
           }

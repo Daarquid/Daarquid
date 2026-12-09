@@ -161,7 +161,7 @@ export function PickScreen() {
                 </div>
                 <div className="mt-3 flex items-baseline justify-between">
                   <span className="text-[22px] font-semibold">
-                    {t.price != null ? <NumberTicker value={t.price} prefix="$" decimals={2} className="font-semibold" /> : "—"}
+                    {t.price != null ? <NumberTicker value={t.price} prefix="$" decimals={2} rollOnMount={false} className="font-semibold" /> : "—"}
                   </span>
                   <span className={`num text-[14px] font-semibold ${t.change24h == null ? "text-muted" : t.change24h >= 0 ? "text-ink" : "text-neg"}`}>
                     {pct(t.change24h)} · 24h
@@ -253,7 +253,7 @@ export function PickScreen() {
               {transfers > 0 && ` · ${transfers} transfer${transfers > 1 ? "s" : ""}${hit ? ` (−${hit})` : ""}`}
             </span>
             <span className={`num ${spent > BUDGET ? "text-neg font-semibold" : ""}`}>
-              <NumberTicker value={spent} className="font-semibold" duration={0.6} /> of {BUDGET} credits
+              <NumberTicker value={spent} rollOnMount={false} className="font-semibold" /> of {BUDGET} credits
             </span>
           </div>
           <div className="h-2 pill bg-surface-muted mt-2 overflow-hidden">
