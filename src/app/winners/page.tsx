@@ -12,11 +12,12 @@ export default async function Winners() {
   return (
     <div className="fade-in">
       <PageTitle title="Winners" sub="Weekly prizes are paid in PreStocks tokens from the sponsor treasury, straight to winners' wallets." />
-      <div className="bg-ink text-paper rounded-[20px] p-5 text-[14px] leading-relaxed">
+      <div className="bg-ink text-paper rounded-[20px] p-5 lg:p-8 text-[14px] lg:text-[16px] leading-relaxed">
         <p className="eyebrow !text-inv-muted mb-2">Prizes each gameweek</p>
         1st $50 · 2nd $25 · 3rd $10 of OpenAI PreStocks. No purchase needed to play or win.
       </div>
       {rounds.length === 0 && <p className="mt-6 text-[14px] text-muted">The first gameweek is still running. Winners appear here with on-chain payout links.</p>}
+      <div className="grid gap-x-8 md:grid-cols-2">
       {rounds.map((r) => (
         <section key={r} className="mt-6">
           <h2 className="font-serif text-[26px] pb-1">{r.replace("gw-", "Gameweek from ").replace("sprint-", "Sprint ")}</h2>
@@ -42,6 +43,7 @@ export default async function Winners() {
           </ul>
         </section>
       ))}
+      </div>
     </div>
   );
 }

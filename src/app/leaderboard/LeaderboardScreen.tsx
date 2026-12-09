@@ -57,6 +57,8 @@ export function LeaderboardScreen() {
   return (
     <div className="fade-in">
       <PageTitle title="Standings" sub={q.data ? `${q.data.total} managers · ${q.data.round.id}` : "Loading…"} />
+      <div className="grid gap-x-10 lg:grid-cols-[1fr_1.7fr] lg:items-start">
+      <div className="lg:sticky lg:top-24">
       <Tabs
         value={league}
         onChange={(v) => go(v, which)}
@@ -97,7 +99,9 @@ export function LeaderboardScreen() {
         </div>
       )}
 
-      <div className="mt-3 card p-3 sm:p-4">
+      </div>
+      <div>
+      <div className="mt-3 card p-3 sm:p-5">
         {q.data && q.data.entries.length === 0 ? (
           <p className="px-2 py-6 text-[14px] text-muted">No squads in this round yet.</p>
         ) : q.data ? (
@@ -126,6 +130,8 @@ export function LeaderboardScreen() {
         Scores from CoinGecko prices, updated hourly. Prices by CoinGecko. Arrows show moves since you last checked on this phone.
         {q.data?.entries.some((e) => e.wallet.startsWith("demo-")) && " Rows marked Demo are seeded demo managers; they can't win prizes."}
       </p>
+      </div>
+      </div>
 
       {share && q.data?.me && wallet && (
         <ShareCard

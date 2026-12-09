@@ -73,10 +73,10 @@ export function BackgroundPaths({
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2 }}
-          className="max-w-2xl mx-auto"
+          className="max-w-4xl mx-auto"
         >
           {eyebrow && <div className="eyebrow mb-5">{eyebrow}</div>}
-          <h1 className="font-serif text-[52px] sm:text-[76px] leading-[0.98] mb-6 text-ink text-balance">
+          <h1 className="font-serif text-[52px] sm:text-[84px] lg:text-[104px] leading-[0.98] mb-6 text-ink text-balance">
             {words.map((word, wi) => (
               <span key={wi} className="inline-block mr-[0.22em] last:mr-0">
                 {word.split("").map((letter, li) =>

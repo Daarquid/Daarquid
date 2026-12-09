@@ -90,6 +90,8 @@
 }
 
 html { -webkit-text-size-adjust: 100%; }
+/* our swipe navigation replaces the browser's swipe-to-go-back */
+html, body { overscroll-behavior-x: none; }
 body {
   background: var(--cream);
   color: var(--ink);

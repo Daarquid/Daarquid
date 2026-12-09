@@ -31,3 +31,8 @@
 - All animation uses `motion` (motion/react). Background Paths halved to 18 paths per side for Phantom's in-app browser; Tilt Card is flat on touch and reduced motion; tickers render plain text under reduced motion; live prices only roll when they change.
 - Leaderboard movement arrows compare with the ranks this phone saw on its last visit (localStorage, baseline refreshed hourly); the API has no previous-rank data and was not changed.
 - Disclaimer kept as "Not affiliated with PreStocks · Not financial advice · 18+" (the user's request to say "Built by a PreStocks affiliate" contradicts the brief; flagged to the user).
+
+## 2026-12-09 — Swipe navigation
+- SwipeNav listens to horizontal wheel events (trackpad) and touch swipes; vertical scrolling, form fields and horizontally scrollable areas are ignored. 900ms lock stops one swipe skipping two pages.
+- `overscroll-behavior-x: none` stops Safari/Chrome's own back/forward gesture from fighting ours.
+- Page order lives in src/config/nav.ts so the header and swipe share one list.

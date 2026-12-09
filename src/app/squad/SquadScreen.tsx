@@ -38,6 +38,7 @@ export function SquadScreen() {
   return (
     <div className="fade-in">
       <PageTitle title="My squad" sub="Points update every hour from CoinGecko prices." />
+      <div className="lg:max-w-md">
       <Tabs
         value={league}
         onChange={(v) => router.replace(`/squad?league=${v}`)}
@@ -46,6 +47,7 @@ export function SquadScreen() {
           { value: "sprint", label: "Daily Sprint" },
         ]}
       />
+      </div>
       {ready && !wallet && (
         <div className="mt-4 card p-4 flex flex-col gap-3">
           <p className="text-[14px]">Sign in to see your squad.</p>
@@ -54,6 +56,7 @@ export function SquadScreen() {
       )}
       {q.error && <p className="mt-4 text-neg text-[14px]">{q.error}</p>}
 
+      <div className="grid gap-x-10 lg:grid-cols-[1.6fr_1fr] lg:items-start">
       {live && (
         <section className="mt-6">
           <div className="bg-ink text-paper p-6 rounded-[20px]">
@@ -131,7 +134,7 @@ export function SquadScreen() {
       )}
 
       {open && (
-        <section className="mt-8">
+        <section className="mt-8 lg:mt-6 lg:sticky lg:top-24">
           <div className="flex items-baseline justify-between pb-1">
             <h2 className="font-serif text-[30px] leading-none">Next round</h2>
             <span className="text-[13px] text-muted">
@@ -158,6 +161,7 @@ export function SquadScreen() {
           </Link>
         </section>
       )}
+      </div>
       <div className="mt-8">
         <Note>Live points compare the latest CoinGecko price with the round&apos;s start price (a 6-hour average). The final score uses a 6-hour average before the end.</Note>
       </div>

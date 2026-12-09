@@ -42,12 +42,12 @@ export default async function Home() {
           </div>
           <span className="text-[12px] text-muted">Prices by CoinGecko</span>
         </div>
-        <ul className="card overflow-hidden">
+        <ul className="card overflow-hidden grid sm:grid-cols-2 lg:grid-cols-3">
           {ACTIVE_TOKENS.map((t) => {
             const m = mk.find((x) => x.id === t.coingeckoId);
             const ch = m?.price_change_percentage_24h ?? null;
             return (
-              <li key={t.coingeckoId} className="flex items-center gap-3 px-4 py-3 border-b border-rule last:border-b-0">
+              <li key={t.coingeckoId} className="flex items-center gap-3 px-4 py-3 lg:py-4 border-b border-rule sm:border-r">
                 <Logo id={t.coingeckoId} size={32} />
                 <span className="flex-1 text-[16px] truncate">{t.name}</span>
                 <span className="num text-[15px]">
@@ -76,11 +76,13 @@ export default async function Home() {
         ))}
       </section>
 
-      <section className="mt-6 bg-ink text-paper p-6 rounded-[20px]">
+      <section className="mt-6 bg-ink text-paper p-6 lg:p-10 rounded-[20px] lg:flex lg:items-end lg:justify-between lg:gap-8">
+        <div>
         <p className="eyebrow flex items-center gap-2 !text-inv-muted"><span className="live-dot" /> Live every day</p>
         <h2 className="font-serif text-[36px] leading-none mt-2">Daily Sprint</h2>
         <p className="text-[14px] text-inv-muted mt-1">Same rules, 24 hours. A full round finishes every day at 00:00 UTC.</p>
-        <Link href="/pick?league=sprint" className="mt-4 inline-flex h-11 px-5 pill items-center bg-paper text-ink text-[14px] font-medium">
+        </div>
+        <Link href="/pick?league=sprint" className="mt-4 shrink-0 inline-flex h-11 px-5 pill items-center bg-paper text-ink text-[14px] font-medium">
           Enter today&apos;s Sprint
         </Link>
       </section>

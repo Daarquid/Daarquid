@@ -63,3 +63,8 @@ branch `claude/confident-cori-aj01yu`.
 ## 2026-12-09 · Members' matchday restyle shipped
 - New look on every screen (cream, ink, hairlines, serif titles, pill buttons; green only for positive points + live dot; purple captain badge).
 - 21st.dev components: Background Paths (home hero), Tilt Card (pick cards), Number Ticker (prices, credits, live score, rank, squad value), Leaderboard (podium + arrows + pinned you), Confetti (on squad save).
+
+## 2026-12-09 — Spread-out layout + swipe navigation
+- Pages now use the full width (max 1280px) instead of a narrow centre column: Pick cards in 3 columns, My squad live/next side by side, Table with controls left and podium right, Buy steps beside the value panel, Winners in 2 columns.
+- Header: inline nav pills on desktop + a 6-step progress bar.
+- Two-finger trackpad swipe (Mac) or one-finger swipe (phone) moves between pages: Home → Pick → My squad → Table → Winners → Buy. Pages slide in from the swipe direction (off under reduced motion).

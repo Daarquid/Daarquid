@@ -118,20 +118,24 @@ export function PickScreen() {
           )
         }
       />
-      <Tabs
-        value={league}
-        onChange={(v) => router.replace(`/pick?league=${v}`)}
-        options={[
-          { value: "global", label: "Global · weekly" },
-          { value: "sprint", label: "Daily Sprint" },
-        ]}
-      />
-      {!wallet && (
-        <div className="mt-4 flex flex-col gap-3 card p-5">
-          <p className="text-[14px]">Sign in with your wallet to save a squad. It&apos;s free and moves no funds.</p>
-          <SignInButton big />
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-center">
+        <div className="lg:max-w-md">
+          <Tabs
+            value={league}
+            onChange={(v) => router.replace(`/pick?league=${v}`)}
+            options={[
+              { value: "global", label: "Global · weekly" },
+              { value: "sprint", label: "Daily Sprint" },
+            ]}
+          />
         </div>
-      )}
+        {!wallet && (
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 card p-5">
+            <p className="text-[14px] flex-1">Sign in with your wallet to save a squad. It&apos;s free and moves no funds.</p>
+            <SignInButton big />
+          </div>
+        )}
+      </div>
       {pool.error && <p className="mt-4 text-neg text-[14px]">{pool.error}</p>}
 
       <div className="mt-4 flex items-baseline justify-between gap-3">
@@ -139,7 +143,7 @@ export function PickScreen() {
         <PricesByCG className="shrink-0" />
       </div>
 
-      <ul className="mt-3 grid gap-3">
+      <ul className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {tokens.map((t) => {
           const sel = picks[t.id];
           const isCap = captain === t.id;
@@ -215,7 +219,7 @@ export function PickScreen() {
           <p className="eyebrow">Once a season</p>
           <h2 className="font-serif text-[30px] leading-none mt-1">Chips</h2>
           <p className="text-[13px] text-muted mt-1">Each chip once a season. One chip per gameweek.</p>
-          <div className="mt-2 grid gap-2">
+          <div className="mt-3 grid gap-3 md:grid-cols-3">
             {CHIPS.map((c) => {
               const used = usedElsewhere.has(c.id);
               return (
@@ -246,7 +250,7 @@ export function PickScreen() {
       </div>
 
       <div className="fixed bottom-0 inset-x-0 bg-paper/95 backdrop-blur border-t-[1.5px] border-ink z-10">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 py-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3">
           <div className="flex justify-between text-[13px]">
             <span>
               {ids.length}/3 picks{captain ? "" : " · no captain"}

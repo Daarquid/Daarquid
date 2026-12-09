@@ -101,7 +101,8 @@ export function BuyScreen() {
       ) : bulls.length === 0 ? (
         <p className="text-[14px]">Your squad has no Bull picks, so there&apos;s nothing to buy. Bear calls can&apos;t be bought.</p>
       ) : (
-        <>
+        <div className="grid gap-x-10 lg:grid-cols-2 lg:items-start">
+          <div>
           <ul className="grid gap-2">
             {bulls.map((t) => (
               <li key={t.coingeckoId} className="card flex items-center justify-between px-4 py-3">
@@ -163,6 +164,8 @@ export function BuyScreen() {
             </button>
           )}
 
+          </div>
+          <div className="lg:sticky lg:top-24">
           {steps.length > 0 && (
             <ul className="mt-5">
               {steps.map((s) => (
@@ -214,7 +217,8 @@ export function BuyScreen() {
           <div className="mt-2 flex justify-end">
             <PricesByCG />
           </div>
-        </>
+          </div>
+        </div>
       )}
     </div>
   );

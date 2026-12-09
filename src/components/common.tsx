@@ -144,8 +144,8 @@ export function Tabs<T extends string>({
 
 export function PageTitle({ title, sub }: { title: string; sub?: React.ReactNode }) {
   return (
-    <div className="pt-6 pb-4">
-      <h1 className="font-serif text-[44px] leading-[1.02] text-balance">{title}</h1>
+    <div className="pt-6 pb-4 lg:pt-10 lg:pb-6">
+      <h1 className="font-serif text-[44px] lg:text-[64px] leading-[1.02] text-balance">{title}</h1>
       {sub && <p className="mt-2 text-[15px] text-muted">{sub}</p>}
     </div>
   );
