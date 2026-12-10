@@ -36,3 +36,8 @@
 - SwipeNav listens to horizontal wheel events (trackpad) and touch swipes; vertical scrolling, form fields and horizontally scrollable areas are ignored. 900ms lock stops one swipe skipping two pages.
 - `overscroll-behavior-x: none` stops Safari/Chrome's own back/forward gesture from fighting ours.
 - Page order lives in src/config/nav.ts so the header and swipe share one list.
+
+## 2026-12-10 — Motion graphics, round 2
+- Only opacity/transform animations (CSS keyframes or motion whileInView, once). No animated SVG paths or backdrop blur: those caused the Chrome flicker we removed.
+- The ticker is pure CSS (no per-frame JS), pauses on hover, and is static (scrollable) under reduced motion. "Prices by CoinGecko" sits on it.
+- Link preview uses Instrument Serif (SIL OFL, licence in assets/fonts/OFL.txt) and the CoinGecko-hosted logos; generated at build time.

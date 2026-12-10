@@ -71,3 +71,4 @@ branch `claude/confident-cori-aj01yu`.
 - 2026-12-09: Removed the animated background lines from the Home hero (they made Chrome flicker on load); "See this week's companies" button made solid. Headline letter animation kept.
 - 2026-12-09: CoinGecko Analyst key installed (.env.local + Vercel production), CG_PLAN=analyst; live pool and cron snapshot verified on pro-api.
 - 2026-12-09: Seeded 24 demo managers (gw-2026-12-07 + today's Sprint). New README for judges (rules, CoinGecko endpoints, Solana usage, screenshots in docs/screenshots). 2:11 captioned demo video recorded from the live site (not in the repo; the user uploads it).
+- 2026-12-10: Link preview card for X/Twitter etc. (src/app/opengraph-image.tsx + twitter-image.tsx, summary_large_image). Motion: live price ticker under the hero, logos pop in, sections/cards glide in on scroll, page titles and card lists animate in. All transform/opacity only, off under reduced motion.

@@ -5,6 +5,8 @@ import { markets } from "@/lib/coingecko";
 import { SignInButton } from "@/components/SignInButton";
 import { Logo } from "@/components/common";
 import { BackgroundPaths } from "@/components/ui/background-paths";
+import { Reveal, Stagger } from "@/components/motion/Reveal";
+import { Ticker } from "@/components/motion/Ticker";
 
 export const revalidate = 120;
 
@@ -27,14 +29,23 @@ export default async function Home() {
             See this week&apos;s companies →
           </Link>
         </div>
-        <div className="mt-8 flex flex-wrap justify-center gap-2" aria-hidden="true">
-          {ACTIVE_TOKENS.map((t) => (
-            <Logo key={t.coingeckoId} id={t.coingeckoId} size={36} />
-          ))}
+        <div aria-hidden="true">
+          <Stagger className="mt-8 flex flex-wrap justify-center gap-2" start={1.1} step={0.07}>
+            {ACTIVE_TOKENS.map((t) => (
+              <Logo key={t.coingeckoId} id={t.coingeckoId} size={36} />
+            ))}
+          </Stagger>
         </div>
       </BackgroundPaths>
 
-      <section className="py-6">
+      <Ticker
+        items={ACTIVE_TOKENS.map((t) => {
+          const m = mk.find((x) => x.id === t.coingeckoId);
+          return { id: t.coingeckoId, name: t.name, price: m?.current_price ?? null, change: m?.price_change_percentage_24h ?? null };
+        })}
+      />
+
+      <Reveal as="section" className="py-6 mt-6">
         <div className="flex items-baseline justify-between pb-2">
           <div>
             <p className="eyebrow">This week</p>
@@ -60,7 +71,7 @@ export default async function Home() {
             );
           })}
         </ul>
-      </section>
+      </Reveal>
 
       <section className="py-4 grid gap-6 sm:grid-cols-3">
         {[
@@ -68,15 +79,16 @@ export default async function Home() {
           ["Bull or Bear", "10 points for every 1% move the way you called it. Your captain scores double."],
           ["Win real tokens", "Top of the weekly table wins PreStocks paid straight to their wallet."],
         ].map(([h, b], i) => (
-          <div key={h} className="card p-5">
+          <Reveal key={h} delay={i * 0.12} className="card p-5 transition-transform duration-300 hover:-translate-y-1">
             <p className="eyebrow">Rule {String(i + 1).padStart(2, "0")}</p>
             <h3 className="font-serif text-[28px] leading-tight mt-1">{h}</h3>
             <p className="text-[14px] mt-1 leading-relaxed text-ink-soft">{b}</p>
-          </div>
+          </Reveal>
         ))}
       </section>
 
-      <section className="mt-6 bg-ink text-paper p-6 lg:p-10 rounded-[20px] lg:flex lg:items-end lg:justify-between lg:gap-8">
+      <Reveal y={40} className="mt-6">
+      <section className="bg-ink text-paper p-6 lg:p-10 rounded-[20px] lg:flex lg:items-end lg:justify-between lg:gap-8">
         <div>
         <p className="eyebrow flex items-center gap-2 !text-inv-muted"><span className="live-dot" /> Live every day</p>
         <h2 className="font-serif text-[36px] leading-none mt-2">Daily Sprint</h2>
@@ -86,6 +98,7 @@ export default async function Home() {
           Enter today&apos;s Sprint
         </Link>
       </section>
+      </Reveal>
     </div>
   );
 }

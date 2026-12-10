@@ -103,7 +103,7 @@ export function BuyScreen() {
       ) : (
         <div className="grid gap-x-10 lg:grid-cols-2 lg:items-start">
           <div>
-          <ul className="grid gap-2">
+          <ul className="stagger grid gap-2">
             {bulls.map((t) => (
               <li key={t.coingeckoId} className="card flex items-center justify-between px-4 py-3">
                 <span className="flex items-center gap-3 font-serif text-[24px] leading-none">

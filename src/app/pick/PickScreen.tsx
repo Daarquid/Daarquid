@@ -143,7 +143,7 @@ export function PickScreen() {
         <PricesByCG className="shrink-0" />
       </div>
 
-      <ul className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="stagger mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {tokens.map((t) => {
           const sel = picks[t.id];
           const isCap = captain === t.id;

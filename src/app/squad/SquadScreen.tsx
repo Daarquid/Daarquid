@@ -84,7 +84,7 @@ export function SquadScreen() {
           ) : !live.round.startPrices ? (
             <p className="mt-4 text-[14px] text-muted">Locked. Start prices are being calculated; scores appear within the hour.</p>
           ) : (
-            <ul className="mt-3 grid gap-3">
+            <ul className="stagger mt-3 grid gap-3">
               {(live.squad.breakdown ?? []).map((p) => (
                 <li key={p.coingeckoId} className="card p-4">
                   <div className="flex items-center justify-between gap-3">
