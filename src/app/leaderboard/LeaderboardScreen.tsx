@@ -1,5 +1,6 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Leaderboard } from "@/components/ui/leaderboard";
 import { TOKENS } from "@/config/tokens";
@@ -103,7 +104,13 @@ export function LeaderboardScreen() {
       <div>
       <div className="mt-3 card p-3 sm:p-5">
         {q.data && q.data.entries.length === 0 ? (
-          <p className="px-2 py-6 text-[14px] text-muted">No squads in this round yet.</p>
+          <div className="px-2 py-8 text-center">
+            <p className="font-serif text-[30px] leading-tight">The table is wide open</p>
+            <p className="mt-1 text-[14px] text-muted">No squads in this round yet. Pick yours for the next round and be the first name up here.</p>
+            <Link href={`/pick?league=${league}`} className="mt-5 inline-flex h-11 px-6 pill items-center bg-ink text-paper text-[14px] font-medium">
+              Pick your squad →
+            </Link>
+          </div>
         ) : q.data ? (
           <Leaderboard
             key={`${league}-${which}-${q.data.round.id}`}
